@@ -5,6 +5,7 @@
   overflow: hidden;
   /* Fixed-size box: the browser never has to re-check other pages when this one changes. */
   contain: strict;
+  --page-block-padding: 2mm;
   background: var(--page-paper);
   color: var(--page-text);
   font-family: var(--page-font);
@@ -68,13 +69,14 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  padding-bottom: 2mm;
 }
 
 .blk-title {
   flex: none;
   height: 6mm;
   line-height: 6mm;
-  padding: 0 2mm;
+  padding: 0 var(--page-block-padding);
   border-radius: 1.5mm;
   background: var(--page-soft);
   color: var(--page-primary);
@@ -159,7 +161,7 @@
 .blk-todo__check {
   width: 3mm;
   height: 3mm;
-  margin-left: 1mm;
+  margin-left: var(--page-block-padding);
   border: 0.3mm solid var(--page-accent);
   border-radius: 0.8mm;
 }
@@ -255,6 +257,7 @@
   display: flex;
   align-items: flex-end;
   gap: 1.5mm;
+  padding-left: var(--page-block-padding);
   padding-bottom: 0.6mm;
   border-bottom: 0.2mm solid var(--page-line);
 }
@@ -282,6 +285,7 @@
 
 .blk-sched__hour {
   width: 7mm;
+  padding-left: var(--page-block-padding);
   padding-top: 0.4mm;
   font-size: 2.5mm;
   font-weight: 700;
@@ -291,7 +295,7 @@
 .blk-sched__half {
   position: absolute;
   top: 50%;
-  left: 7mm;
+  left: 9mm;
   right: 0;
   border-top: 0.2mm dashed var(--page-line);
 }
@@ -350,6 +354,7 @@
 .blk-checks__item {
   display: flex;
   align-items: center;
+  padding-left: var(--page-block-padding);
   gap: 1.5mm;
   font-size: 2.7mm;
 }
