@@ -84,8 +84,7 @@ const monthPlan: PageTemplate = {
   name: 'Monthly · right page',
   kind: 'month-plan',
   blocks: [
-    { id: 'h', type: 'header', x: 0, y: 0, w: 12, h: 4, props: { align: 'right' } },
-    { id: 'ht', type: 'habitTracker', x: 0, y: 5, w: 12, h: 13, props: {} },
+    { id: 'ht', type: 'habitTracker', x: 0, y: 0, w: 12, h: 18, props: {} },
     { id: 'wf', type: 'weekList', x: 0, y: 19, w: 6, h: 19, props: {} },
     { id: 't', type: 'todo', x: 6, y: 19, w: 6, h: 19, props: { title: 'Month to do' } },
   ],
@@ -115,8 +114,7 @@ const yearPlan: PageTemplate = {
   name: 'Yearly · right page',
   kind: 'year',
   blocks: [
-    { id: 'h', type: 'header', x: 0, y: 0, w: 12, h: 4, props: { align: 'right' } },
-    { id: 'm', type: 'monthBoxes', x: 0, y: 5, w: 12, h: 33, props: { title: 'Important dates' } },
+    { id: 'y', type: 'yearPixels', x: 0, y: 0, w: 12, h: 38, props: {} },
   ],
 };
 
