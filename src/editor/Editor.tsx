@@ -36,7 +36,7 @@ export function Editor() {
     month,
     weekStart,
     locale: LOCALE,
-    theme: kind === 'cover' || kind === 'year' ? DEFAULT_THEME : MONTH_THEMES[month],
+    theme: kind === 'cover' || kind === 'intro' ||kind === 'year' ? DEFAULT_THEME : MONTH_THEMES[month],
     date: kind === 'daily' || kind === 'weekly' ? new Date(year, month, SAMPLE_DAY) : undefined,
     week: kind === 'weekly' ? 1 : undefined,
   };

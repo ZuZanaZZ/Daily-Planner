@@ -38,7 +38,7 @@ export interface Theme {
   font: string;
 }
 
-export type PageKind = 'cover' | 'year' | 'month-spread' | 'month-plan' | 'weekly' | 'daily' | 'notes';
+export type PageKind = 'cover'| 'blank' | 'intro' | 'year' |'month-spread' | 'month-plan' | 'weekly' | 'daily' | 'notes';
 
 /** Which palette section a block belongs to. */
 export type BlockGroup = 'daily' | 'month' | 'year' | 'general';
@@ -62,7 +62,7 @@ export interface PageTemplate {
 }
 
 /** The editable page designs that make up a planner. */
-export type TemplateSlot = 'cover' | 'year' | 'yearPlan' | 'monthCalendar' | 'monthPlan' | 'weekly' | 'daily' | 'notes';
+export type TemplateSlot = 'cover' | 'intro' | 'year' | 'yearPlan' | 'monthCalendar' | 'monthPlan' | 'weekly' | 'daily' | 'notes';
 export type TemplateSet = Record<TemplateSlot, PageTemplate>;
 
 export interface PlannerConfig {

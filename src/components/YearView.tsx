@@ -40,6 +40,10 @@ function describePage(p: PlannerPage): string {
   switch (ctx.kind) {
     case 'cover':
       return 'Cover';
+    case 'blank':
+      return 'Blank'
+    case 'intro':
+      return 'Intro';
     case 'year':
       return 'Yearly';
     case 'month-spread':

@@ -4,12 +4,13 @@ import type { BlockGroup, Margins, PageTemplate, TemplateSet, TemplateSlot } fro
 export const DEFAULT_MARGINS: Margins = { top: 8, bottom: 8, inner: 15, outer: 8 };
 
 /** Sections of the editor's page list. */
-export type PageSection = 'cover' | 'year' | 'month' | 'weekly' | 'daily' | 'notes';
+export type PageSection = 'cover' | 'intro' | 'year' | 'month' | 'weekly' | 'daily' | 'notes';
 
 // Decides the order of selection buttons.
 export const PAGE_SECTIONS: { section: PageSection; label: string }[] = [
   { section: 'cover', label: 'Cover' },
-    { section: 'notes', label: 'Notes' },
+  { section: 'intro', label: 'Intro'},
+  { section: 'notes', label: 'Notes' },
   { section: 'year', label: 'Yearly' },
   { section: 'month', label: 'Monthly' },
   { section: 'weekly', label: 'Weekly'},
@@ -28,6 +29,7 @@ export const SLOTS: {
   side: 'left' | 'right';
 }[] = [
   { slot: 'cover', label: 'Cover', section: 'cover', group: 'general', side: 'right' },
+  { slot: 'intro', label: 'Intro', section: 'intro', group: 'general', side: 'right' },
   { slot: 'year', label: 'Yearly left', section: 'year', group: 'year', side: 'left' },
   { slot: 'yearPlan', label: 'Yearly right', section: 'year', group: 'year', side: 'right' },
   { slot: 'monthCalendar', label: 'Monthly left', section: 'month', group: 'month', side: 'left' },
@@ -37,34 +39,45 @@ export const SLOTS: {
   { slot: 'notes', label: 'Notes', section: 'notes', group: 'general', side: 'right' },
 ];
 
-const daily: PageTemplate = {
-  id: 'daily',
-  name: 'Daily',
-  kind: 'daily',
+const cover: PageTemplate = {
+  id: 'cover',
+  name: 'Cover',
+  kind: 'cover',
+  blocks: [{ id: 'h', type: 'header', x: 0, y: 14, w: 12, h: 8, props: { align: 'center' } }],
+};
+
+export const BLANK_PAGE: PageTemplate = {
+  id: 'blank',
+  name: 'Blank',
+  kind: 'blank',
+  blocks: [],
+};
+
+const intro: PageTemplate = {
+  id: 'intro',
+  name: 'Intro',
+  kind: 'intro',
+  blocks: [{ id: 'h', type: 'header', x: 0, y: 14, w: 12, h: 8, props: { align: 'center' } }],
+};
+
+/** Left page of the year spread. */
+const year: PageTemplate = {
+  id: 'year',
+  name: 'Yearly · left page',
+  kind: 'year',
   blocks: [
-    { id: 'h', type: 'header', x: 0, y: 0, w: 7, h: 4, props: {} },
-    { id: 'w', type: 'weekStrip', x: 7, y: 0, w: 5, h: 4, props: {} },
-    { id: 's', type: 'schedule', x: 0, y: 5, w: 6, h: 29, props: {} },
-    { id: 'p', type: 'priorities', x: 6, y: 5, w: 6, h: 7, props: {} },
-    { id: 't', type: 'todo', x: 6, y: 12, w: 6, h: 14, props: {} },
-    { id: 'wa', type: 'water', x: 6, y: 26, w: 6, h: 4, props: {} },
-    { id: 'm', type: 'mood', x: 6, y: 30, w: 6, h: 4, props: {} },
-    { id: 'n', type: 'notes', x: 0, y: 34, w: 12, h: 4, props: { title: 'Notes', style: 'lined', spacing: 6 } },
+    { id: 'h', type: 'header', x: 0, y: 0, w: 12, h: 4, props: {} },
+    { id: 'y', type: 'yearGrid', x: 0, y: 5, w: 12, h: 33, props: {} },
   ],
 };
 
-const weekly: PageTemplate = {
-  id: 'weekly',
-  name: 'Weekly',
-  kind: 'weekly',
+/** Right page of the year spread. */
+const yearPlan: PageTemplate = {
+  id: 'yearPlan',
+  name: 'Yearly · right page',
+  kind: 'year',
   blocks: [
-    { id: 'h', type: 'header', x: 0, y: 0, w: 12, h: 4, props: {} },
-    { id: 'p', type: 'priorities', x: 0, y: 5, w: 6, h: 7, props: { title: 'Top 3 this week' } },
-    { id: 'n', type: 'gratitude', x: 6, y: 5, w: 6, h: 7, props: { title: 'Next week', labels: '1, 2, 3' } },
-    { id: 't', type: 'todo', x: 0, y: 13, w: 12, h: 13, props: { title: 'This week' } },
-    { id: 'l', type: 'notes', x: 0, y: 28, w: 6, h: 10, props: { title: 'Notes', style: 'lined', spacing: 6 } },
-    { id: 'hb', type: 'habitsDaily', x: 6, y: 28, w: 6, h: 6, props: { title: 'Habit review' } },
-    { id: 'm', type: 'mood', x: 6, y: 34, w: 6, h: 4, props: { title: 'Mood of the week' } },
+    { id: 'y', type: 'yearPixels', x: 0, y: 0, w: 12, h: 38, props: {} },
   ],
 };
 
@@ -90,31 +103,34 @@ const monthPlan: PageTemplate = {
   ],
 };
 
-const cover: PageTemplate = {
-  id: 'cover',
-  name: 'Cover',
-  kind: 'cover',
-  blocks: [{ id: 'h', type: 'header', x: 0, y: 14, w: 12, h: 8, props: { align: 'center' } }],
-};
-
-/** Left page of the year spread. */
-const year: PageTemplate = {
-  id: 'year',
-  name: 'Yearly · left page',
-  kind: 'year',
+const weekly: PageTemplate = {
+  id: 'weekly',
+  name: 'Weekly',
+  kind: 'weekly',
   blocks: [
     { id: 'h', type: 'header', x: 0, y: 0, w: 12, h: 4, props: {} },
-    { id: 'y', type: 'yearGrid', x: 0, y: 5, w: 12, h: 33, props: {} },
+    { id: 'p', type: 'priorities', x: 0, y: 5, w: 6, h: 7, props: { title: 'Top 3 this week' } },
+    { id: 'n', type: 'gratitude', x: 6, y: 5, w: 6, h: 7, props: { title: 'Next week', labels: '1, 2, 3' } },
+    { id: 't', type: 'todo', x: 0, y: 13, w: 12, h: 13, props: { title: 'This week' } },
+    { id: 'l', type: 'notes', x: 0, y: 28, w: 6, h: 10, props: { title: 'Notes', style: 'lined', spacing: 6 } },
+    { id: 'hb', type: 'habitsDaily', x: 6, y: 28, w: 6, h: 6, props: { title: 'Habit review' } },
+    { id: 'm', type: 'mood', x: 6, y: 34, w: 6, h: 4, props: { title: 'Mood of the week' } },
   ],
 };
 
-/** Right page of the year spread. */
-const yearPlan: PageTemplate = {
-  id: 'yearPlan',
-  name: 'Yearly · right page',
-  kind: 'year',
+const daily: PageTemplate = {
+  id: 'daily',
+  name: 'Daily',
+  kind: 'daily',
   blocks: [
-    { id: 'y', type: 'yearPixels', x: 0, y: 0, w: 12, h: 38, props: {} },
+    { id: 'h', type: 'header', x: 0, y: 0, w: 7, h: 4, props: {} },
+    { id: 'w', type: 'weekStrip', x: 7, y: 0, w: 5, h: 4, props: {} },
+    { id: 's', type: 'schedule', x: 0, y: 5, w: 6, h: 29, props: {} },
+    { id: 'p', type: 'priorities', x: 6, y: 5, w: 6, h: 7, props: {} },
+    { id: 't', type: 'todo', x: 6, y: 12, w: 6, h: 14, props: {} },
+    { id: 'wa', type: 'water', x: 6, y: 26, w: 6, h: 4, props: {} },
+    { id: 'm', type: 'mood', x: 6, y: 30, w: 6, h: 4, props: {} },
+    { id: 'n', type: 'notes', x: 0, y: 34, w: 12, h: 4, props: { title: 'Notes', style: 'lined', spacing: 6 } },
   ],
 };
 
@@ -126,4 +142,4 @@ const notes: PageTemplate = {
   blocks: [{ id: 'n', type: 'notes', x: 0, y: 0, w: 12, h: 38, props: { title: 'Notes', style: 'dotted' } }],
 };
 
-export const DEFAULT_TEMPLATES: TemplateSet = { cover, year, yearPlan, monthCalendar, monthPlan, weekly, daily, notes };
+export const DEFAULT_TEMPLATES: TemplateSet = { cover, intro, year, yearPlan, monthCalendar, monthPlan, weekly, daily, notes };

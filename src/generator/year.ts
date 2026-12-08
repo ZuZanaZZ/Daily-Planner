@@ -1,5 +1,6 @@
 import { daysInMonth } from './calendar';
 import { DEFAULT_THEME, MONTH_THEMES } from '../model/themes';
+import { BLANK_PAGE } from '../model/defaultTemplates';
 import type {
   NotesPlacement,
   PageContext,
@@ -29,7 +30,7 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   const push = (slot: TemplateSlot, month: number, extra: Partial<PageContext> = {}) => {
     const template = templates[slot];
     const kind = template.kind;
-    const theme = kind === 'cover' || kind === 'year' ? DEFAULT_THEME : MONTH_THEMES[month];
+    const theme = kind === 'cover' || kind === 'intro' || kind === 'year' ? DEFAULT_THEME : MONTH_THEMES[month];
     pages.push({
       key: `${slot}-${month}-${extra.date?.getDate() ?? ''}-${pages.length}`,
       template,
@@ -38,7 +39,15 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   };
 
   push('cover', 0);
-  // Year spread: cover is page 0 (right), so this lands on pages 1-2 facing each other.
+  // Blank back of the cover, so marker ink doesn't show through on the cover.
+  // Not a template slot (nothing to edit), so it's added directly instead of via push().
+  pages.push({
+    key: 'blank-after-cover',
+    template: BLANK_PAGE,
+    ctx: { ...base, kind: 'blank', month: 0, theme: DEFAULT_THEME },
+  });
+  push('intro', 0);
+  // Year spread: cover 0, blank 1, intro 2, so this lands on pages 3-4 facing each other.
   push('year', 0);
   push('yearPlan', 0);
 
