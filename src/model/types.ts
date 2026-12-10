@@ -1,3 +1,5 @@
+import { Country } from "./holidays";
+
 // Page geometry is in millimetres so the screen preview matches the print.
 export const PAGE = {
   width: 148, // A5
@@ -73,6 +75,9 @@ export interface PlannerConfig {
   margins: Margins;
   notes: NotesSettings;
   sides: 'double' | 'single';
+  weekendColour: true | false;
+  holidayColour: true | false;
+  holidayCountry: Country;
 }
 
 /** Where extra notes pages go, and how many at each spot. */

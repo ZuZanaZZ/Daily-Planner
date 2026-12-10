@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, type Dispatch, type ReactNode } from 'react';
 import { DEFAULT_TEMPLATES } from '../model/defaultTemplates';
 import { DEFAULT_NOTES, type NotesSettings, type PlacedBlock, type TemplateSet, type TemplateSlot } from '../model/types';
+import { Country } from '../model/holidays';
 
 export interface Settings {
   year: number;
@@ -10,6 +11,9 @@ export interface Settings {
   flip: 'short' | 'long';
   sides: 'double' | 'single';
   notes: NotesSettings; // extra notes pages after days / weeks / months / at the end
+  weekendColour: true | false;
+  holidayColour: true | false;
+  holidayCountry: Country;
 }
 
 export interface State {
@@ -143,6 +147,9 @@ function initialState(): State {
       flip: 'short',
       sides: 'double',
       notes: DEFAULT_NOTES,
+      weekendColour: true,
+      holidayColour: false,
+      holidayCountry: 'dk'
     },
   };
   let state = fallback;
