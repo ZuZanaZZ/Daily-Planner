@@ -242,7 +242,6 @@ body {
 .ed-field input[type='text']:focus,
 .ed-palette input[type='text']:focus,
 .ed-palette summary:focus,
-.ed-options summary:focus,
 .ed-stage__bar select:focus{
     outline: none;
     border-color: var(--ui-primary);

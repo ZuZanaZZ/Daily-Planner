@@ -97,15 +97,13 @@
   margin-bottom: 8px;
 }
 
-.ed-options,
 .ed-options__body {
-    margin-top: 8px;
+  margin-top: 8px;
 }
 
 /* Section headers look like the dropdown buttons: border, rounded corners,
    chevron on the right that flips when the section is open. */
-.ed-palette summary,
-.ed-options summary {
+.ed-palette summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -118,13 +116,11 @@
   list-style: none;
 }
 
-.ed-palette summary::-webkit-details-marker,
-.ed-options summary::-webkit-details-marker {
+.ed-palette summary::-webkit-details-marker {
   display: none;
 }
 
-.ed-palette summary::after,
-.ed-options summary::after {
+.ed-palette summary::after {
   content: '';
   width: 14px;
   height: 14px;
@@ -133,21 +129,71 @@
   transition: rotate 0.15s;
 }
 
-.ed-palette summary:hover,
-.ed-options summary:hover {
+.ed-palette summary:hover {
   border-color: var(--ui-primary-light);
 }
 
-.ed-palette details[open] > summary,
-.ed-options[open] > summary {
+.ed-palette details[open] > summary {
   border-color: var(--ui-primary);
   background: var(--ui-primary-soft);
   color: var(--ui-primary-dark);
 }
 
-.ed-palette details[open] > summary::after,
-.ed-options[open] > summary::after{
+.ed-palette details[open] > summary::after {
   rotate: 180deg;
+}
+
+/* --- sidebar sections (Planner, Pages, Blocks...): plain purple title + chevron --- */
+
+.ed-section {
+  margin-top: 18px;
+}
+
+.ed-section:first-child {
+  margin-top: 4px;
+}
+
+.ed-section > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ui-border-soft);
+  font-size: var(--ui-text-md);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ui-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.ed-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ed-section > summary::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background-color: var(--ui-primary);
+  mask: var(--ui-chevron) center / contain no-repeat;
+  transition: rotate 0.15s;
+}
+
+.ed-section[open] > summary::after {
+  rotate: 180deg;
+}
+
+.ed-section > summary:focus {
+  outline: none;
+}
+
+.ed-section > summary:focus-visible {
+  outline: 2px solid var(--ui-primary-light);
+  outline-offset: 2px;
+  border-radius: var(--ui-radius-sm);
 }
 
 .ed-palette__items {

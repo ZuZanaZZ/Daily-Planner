@@ -7,6 +7,7 @@ import { contentRows, GRID, type PageContext, type TemplateSlot } from '../model
 import { newBlockId, useStore } from '../state/store';
 import { NotesFields } from '../components/NotesFields';
 import { PlannerFields } from '../components/PlannerFields';
+import { Section } from '../components/Section';
 import { PlannerOptions } from '../components/PlannerOptions'
 import { BlockPalette } from './BlockPalette';
 import { BlockIcon } from './icons';
@@ -94,10 +95,13 @@ export function Editor() {
   return (
     <div className="editor">
       <aside className="ed-sidebar">
-        <h3>Planner</h3>
-        <PlannerFields />
-        <PlannerOptions />
-        <h3>Pages</h3>
+        <Section title="Planner">
+          <PlannerFields />
+        </Section>
+        <Section title="Planner settings" defaultOpen={false}>
+          <PlannerOptions />
+        </Section>
+        <Section title="Pages">
         <div className="ed-pages">
           {PAGE_SECTIONS.map(({ section }) => (
             <Fragment key={section}>
@@ -145,8 +149,10 @@ export function Editor() {
             )}
           </div>
         )}
-        <h3>Blocks</h3>
-        <BlockPalette key={info.group} group={info.group} onAdd={addBlock} />
+        </Section>
+        <Section title="Blocks">
+          <BlockPalette key={info.group} group={info.group} onAdd={addBlock} />
+        </Section>
       </aside>
 
       <section className="ed-stage">

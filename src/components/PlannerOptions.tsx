@@ -30,8 +30,7 @@ export function PlannerOptions() {
   };
 
   return (
-    <details className='ed-options'>
-      <summary>Planner settings</summary>
+    <>
       <div className='ed-options__body'>
           <div className="menu__row">
             <button onClick={saveDesign}>Save design</button>
@@ -50,6 +49,6 @@ export function PlannerOptions() {
             }}
           />
       </div>
-    </details>
+    </>
   );
 }
