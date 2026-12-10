@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { LuChevronDown } from 'react-icons/lu';
-import { DEFAULT_TEMPLATES } from '../model/defaultTemplates';
-import { normalizeState, useStore } from '../state/store';
+import { useStore } from '../state/store';
 
 interface Props {
   pageCount: number;
@@ -10,10 +9,9 @@ interface Props {
 /** "Settings" dropdown in the top bar, grouped into Planner / Printing / Design file. */
 export function SettingsMenu({ pageCount }: Props) {
   const { state, dispatch } = useStore();
-  const { layout, flip, sides, year } = state.settings;
+  const { layout, flip, sides } = state.settings;
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const fileInput = useRef<HTMLInputElement>(null);
 
   // Close when clicking outside or pressing Escape.
   useEffect(() => {
@@ -30,29 +28,6 @@ export function SettingsMenu({ pageCount }: Props) {
     };
   }, [open]);
 
-  const saveDesign = () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'planner-design.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
-
-  const loadDesign = async (file: File) => {
-    try {
-      const loaded = normalizeState(JSON.parse(await file.text()), {
-        templates: DEFAULT_TEMPLATES,
-        settings: state.settings,
-      });
-      // Keep the currently chosen year; designs are reusable across years.
-      dispatch({ type: 'load', state: { ...loaded, settings: { ...loaded.settings, year } } });
-      setOpen(false);
-    } catch {
-      alert('That file is not a planner design.');
-    }
-  };
-
   // Pages that fit on one sheet of paper: 2 per side on A4, 1 per side on A5; doubled when double-sided.
   const pagesPerSheet = (layout === 'a4' ? 2 : 1) * (sides === 'double' ? 2 : 1);
   const sheets = Math.ceil(pageCount / pagesPerSheet);
@@ -60,7 +35,7 @@ export function SettingsMenu({ pageCount }: Props) {
   return (
     <div className="menu" ref={root}>
       <button className={`menu__button${open ? ' is-open' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open}>
-        Settings
+        Printing settings
         <LuChevronDown size={14} aria-hidden="true" />
       </button>
 
@@ -68,7 +43,6 @@ export function SettingsMenu({ pageCount }: Props) {
         <div className="menu__panel">
 
           <section>
-            <h4>Printing</h4>
             <div className="fields">
               <label className="field field--wide">
                 <span>Print on</span>
@@ -111,26 +85,6 @@ export function SettingsMenu({ pageCount }: Props) {
               {pageCount} A5 pages · {sheets} {layout === 'a4' ? 'A4' : 'A5'} sheets
               {sides === 'single' ? ' (no backs, ring margin always on the left)' : ''}
             </p>
-          </section>
-
-          <section>
-            <h4>Design file</h4>
-            <div className="menu__row">
-              <button onClick={saveDesign}>Save design</button>
-              <button onClick={() => fileInput.current?.click()}>Load design</button>
-            </div>
-            <p className="menu__info">Save your page designs to a file and reuse them next year.</p>
-            <input
-              ref={fileInput}
-              type="file"
-              accept="application/json,.json"
-              hidden
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) loadDesign(f);
-                e.target.value = '';
-              }}
-            />
           </section>
         </div>
       )}

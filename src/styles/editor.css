@@ -73,12 +73,14 @@
 }
 
 /* Settings for the selected page (notes counts, weekly on/off), under the page buttons. */
-.ed-page-options {
+.ed-page-options,
+.ed-hint {
   margin-bottom: 12px;
   padding-left: 5px;
 }
 
-.ed-page-options .ed-hint {
+.ed-page-options,
+.ed-hint {
     margin-top: 10px;
 }
 
@@ -95,7 +97,8 @@
   margin-bottom: 8px;
 }
 
-.ed-options {
+.ed-options,
+.ed-options__body {
     margin-top: 8px;
 }
 
