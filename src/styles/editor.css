@@ -95,9 +95,14 @@
   margin-bottom: 8px;
 }
 
+.ed-options {
+    margin-top: 8px;
+}
+
 /* Section headers look like the dropdown buttons: border, rounded corners,
    chevron on the right that flips when the section is open. */
-.ed-palette summary {
+.ed-palette summary,
+.ed-options summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -110,11 +115,13 @@
   list-style: none;
 }
 
-.ed-palette summary::-webkit-details-marker {
+.ed-palette summary::-webkit-details-marker,
+.ed-options summary::-webkit-details-marker {
   display: none;
 }
 
-.ed-palette summary::after {
+.ed-palette summary::after,
+.ed-options summary::after {
   content: '';
   width: 14px;
   height: 14px;
@@ -123,17 +130,20 @@
   transition: rotate 0.15s;
 }
 
-.ed-palette summary:hover {
+.ed-palette summary:hover,
+.ed-options summary:hover {
   border-color: var(--ui-primary-light);
 }
 
-.ed-palette details[open] > summary {
+.ed-palette details[open] > summary,
+.ed-options[open] > summary {
   border-color: var(--ui-primary);
   background: var(--ui-primary-soft);
   color: var(--ui-primary-dark);
 }
 
-.ed-palette details[open] > summary::after {
+.ed-palette details[open] > summary::after,
+.ed-options[open] > summary::after{
   rotate: 180deg;
 }
 

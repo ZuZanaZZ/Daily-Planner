@@ -7,6 +7,7 @@ import { contentRows, GRID, type PageContext, type TemplateSlot } from '../model
 import { newBlockId, useStore } from '../state/store';
 import { NotesFields } from '../components/NotesFields';
 import { PlannerFields } from '../components/PlannerFields';
+import { PlannerOptions } from '../components/PlannerOptions'
 import { BlockPalette } from './BlockPalette';
 import { BlockIcon } from './icons';
 import { EditorCanvas } from './EditorCanvas';
@@ -95,6 +96,7 @@ export function Editor() {
       <aside className="ed-sidebar">
         <h3>Planner</h3>
         <PlannerFields />
+        <PlannerOptions />
         <h3>Pages</h3>
         <div className="ed-pages">
           {PAGE_SECTIONS.map(({ section }) => (
