@@ -20,7 +20,7 @@ export const MONTH_THEMES: Theme[] = [
   { ...base, name: 'Sage', primary: '#7d9165', accent: '#c3d1aa', soft: '#f4f7ee', line: '#e0e7d3' },
   { ...base, name: 'Pumpkin', primary: '#c46f35', accent: '#eeb07f', soft: '#fdf1e8', line: '#f0d9c7' },
   { ...base, name: 'Plum', primary: '#8a5a7a', accent: '#cfa3c0', soft: '#f8eff5', line: '#e8d6e1' },
-  { ...base, name: 'Pine', primary: '#4f7a68', accent: '#e0a0a0', soft: '#eef5f1', line: '#d3e3da' },
+  { ...base, name: 'Pine', primary: '#4f7a68', accent: '#8fb8a3', soft: '#eef5f1', line: '#d3e3da' },
 ];
 
 /** Used for pages that don't belong to a month (cover, year overview). */
