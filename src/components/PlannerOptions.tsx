@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { DEFAULT_TEMPLATES } from '../model/defaultTemplates';
 import { normalizeState, useStore } from '../state/store';
+import { HolidayFields } from './HolidayFields';
 
 export function PlannerOptions() {
   const { state, dispatch } = useStore();
@@ -32,6 +33,7 @@ export function PlannerOptions() {
   return (
     <>
       <div className='ed-options__body'>
+        <h4 className="ed-options__title">Save and load designs</h4>
           <div className="menu__row">
             <button onClick={saveDesign}>Save design</button>
             <button onClick={() => fileInput.current?.click()}>Load design</button>
@@ -48,6 +50,10 @@ export function PlannerOptions() {
               e.target.value = '';
             }}
           />
+      </div>
+      <div className='ed-options__body'>
+        <h4 className="ed-options__title">Weekends and holidays</h4>
+        <HolidayFields />
       </div>
     </>
   );

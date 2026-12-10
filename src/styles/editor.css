@@ -101,6 +101,20 @@
   margin-top: 8px;
 }
 
+/* Small heading for each group of settings inside "Planner settings". */
+.ed-options__title {
+  margin: 0 0 8px;
+  font-size: var(--ui-text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ui-muted);
+}
+
+.ed-options__body + .ed-options__body {
+  margin-top: 16px;
+}
+
 /* Section headers look like the dropdown buttons: border, rounded corners,
    chevron on the right that flips when the section is open. */
 .ed-palette summary {

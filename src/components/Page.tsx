@@ -19,10 +19,12 @@ export const Page = memo(function Page({ template, ctx, margins, side, children,
   const padLeft = side === 'right' ? margins.inner : margins.outer;
   const padRight = side === 'right' ? margins.outer : margins.inner;
   const width = contentWidthMm(margins);
+  // Weekend / public holiday pages get a pale background in the month's colour.
+  const tinted = ctx.isWeekend || Boolean(ctx.holiday);
 
   return (
     <div
-      className="page"
+      className={`page${tinted ? ' page--tinted' : ''}`}
       style={{
         ...themeVars(ctx.theme),
         width: `${PAGE.width}mm`,

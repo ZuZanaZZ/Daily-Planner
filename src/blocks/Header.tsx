@@ -47,6 +47,7 @@ export function Header({ ctx, props }: BlockProps<{ align: 'left' | 'center' | '
           <strong>{d.weekday}</strong>
           <br />
           {d.month} {ctx.year}
+          {ctx.holiday && <span className="blk-header__holiday">{ctx.holiday}</span>}
         </span>
       </div>
     );

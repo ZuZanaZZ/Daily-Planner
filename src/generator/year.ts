@@ -1,6 +1,7 @@
 import { daysInMonth } from './calendar';
 import { DEFAULT_THEME, MONTH_THEMES } from '../model/themes';
 import { BLANK_PAGE } from '../model/defaultTemplates';
+import { holidaysFor } from '../model/holidays';
 import type {
   NotesPlacement,
   PageContext,
@@ -51,6 +52,9 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   push('year', 0);
   push('yearPlan', 0);
 
+  // Holiday names by "month-day", only looked up when holiday colouring is on.
+  const holidays = config.holidayColour ? holidaysFor(config.holidayCountry, config.year) : new Map<string, string>();
+
   for (let m = 0; m < 12; m++) {
     // Double-sided: a spread must start on a left-hand (odd) page so both halves
     // face each other. Single-sided pages never face each other, so no filler.
@@ -61,7 +65,12 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
     const days = daysInMonth(config.year, m);
     for (let d = 1; d <= days; d++) {
       const date = new Date(config.year, m, d);
-      push('daily', m, { date });
+      const weekend = date.getDay() === 0 || date.getDay() === 6;
+      push('daily', m, {
+        date,
+        isWeekend: config.weekendColour && weekend,
+        holiday: holidays.get(`${m}-${d}`),
+      });
       for (let i = 0; i < notesAt('day'); i++) push('notes', m);
 
       // A week ends on its last weekday; the final days of the year close the last week.

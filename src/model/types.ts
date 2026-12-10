@@ -108,4 +108,6 @@ export interface PageContext {
   weekStart: 0 | 1; // 0 = Sunday, 1 = Monday
   locale: string;
   theme: Theme;
+  isWeekend?: boolean; // Saturday or Sunday, daily pages only
+  holiday?: string; // name of the public holiday, if there is one
 }
