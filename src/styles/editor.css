@@ -64,6 +64,14 @@
     display: contents;
 }
 
+/* Full-width line between the front-matter pages and the calendar pages. */
+.ed-pages__divider {
+  grid-column: 1 / -1;
+  margin: 6px 0;
+  border: 0;
+  border-top: 1px solid var(--ui-border-soft);
+}
+
 /* Settings for the selected page (notes counts, weekly on/off), under the page buttons. */
 .ed-page-options {
   margin-bottom: 12px;

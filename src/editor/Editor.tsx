@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { BLOCKS } from '../blocks/registry';
 import { monthName } from '../generator/calendar';
 import { DEFAULT_MARGINS, PAGE_SECTIONS, SLOTS } from '../model/defaultTemplates';
@@ -98,20 +98,24 @@ export function Editor() {
         <h3>Pages</h3>
         <div className="ed-pages">
           {PAGE_SECTIONS.map(({ section }) => (
-            <div key={section} className="ed-pages__group">
-              {SLOTS.filter((s) => s.section === section).map((s) => (
-                <button
-                  key={s.slot}
-                  className={s.slot === slot ? 'is-active' : ''}
-                  onClick={() => {
-                    setSlot(s.slot);
-                    setSelectedId(null);
-                  }}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
+            <Fragment key={section}>
+              <div className="ed-pages__group">
+                {SLOTS.filter((s) => s.section === section).map((s) => (
+                  <button
+                    key={s.slot}
+                    className={s.slot === slot ? 'is-active' : ''}
+                    onClick={() => {
+                      setSlot(s.slot);
+                      setSelectedId(null);
+                    }}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+              {/* Front matter (cover, intro, notes) is set apart from the calendar pages. */}
+              {section === 'notes' && <hr className="ed-pages__divider" />}
+            </Fragment>
           ))}
         </div>
         {(slot === 'notes' || slot === 'weekly') && (
