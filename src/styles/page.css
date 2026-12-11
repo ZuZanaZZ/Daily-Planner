@@ -27,9 +27,24 @@
   background: #fff;
 }
 
-/* The month's soft colour, diluted with the paper colour (60% tint = 40% paler). */
-.page--tinted {
+/* Weekend / holiday pages: a rounded band behind the date header... */
+/* Keep the date and week strip off the edges of the band. */
+.page--tinted .page__block--header .blk-header {
+  margin-left: var(--page-block-padding);
+}
+
+.page--tinted .page__block--weekStrip .blk-week {
+  padding-right: var(--page-block-padding);
+}
+
+.page__tint {
+  border-radius: 1.5mm;
   background: color-mix(in srgb, var(--page-soft) 70%, var(--page-paper));
+}
+
+/* ...and a stronger title bar on the hourly planner. */
+.page--tinted .page__block--schedule .blk-title {
+  background: color-mix(in srgb, var(--page-accent) 45%, var(--page-paper));
 }
 
 /* --- A4 sheet holding two A5 pages --- */
