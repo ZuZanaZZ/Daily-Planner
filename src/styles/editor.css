@@ -112,7 +112,9 @@
 }
 
 .ed-options__body + .ed-options__body {
-  margin-top: 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ui-border-soft);
 }
 
 /* Section headers look like the dropdown buttons: border, rounded corners,

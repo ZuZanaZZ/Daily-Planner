@@ -2,6 +2,7 @@ import { useRef, useState, type DragEvent, type PointerEvent as ReactPointerEven
 import { BLOCKS } from '../blocks/registry';
 import { Page } from '../components/Page';
 import { DEFAULT_MARGINS } from '../model/defaultTemplates';
+import { marginsFor } from '../model/punchHoles';
 import { contentRows, contentWidthMm, GRID, type PageContext, type PlacedBlock, type TemplateSlot } from '../model/types';
 import { newBlockId, useStore } from '../state/store';
 import { clamp, overlaps, paletteDrag } from './layout';
@@ -29,7 +30,7 @@ export function EditorCanvas({ slot, ctx, side, zoom, selectedId, onSelect }: Pr
   /** Converts screen pixels to grid steps (works at any zoom). */
   const metrics = () => {
     const r = contentRef.current!.getBoundingClientRect();
-    const pxPerMm = r.width / contentWidthMm(DEFAULT_MARGINS);
+    const pxPerMm = r.width / contentWidthMm(marginsFor(DEFAULT_MARGINS, ctx.punchHoles));
     return { r, col: (r.width + GRID.gapMm * pxPerMm) / GRID.cols, row: GRID.rowMm * pxPerMm };
   };
 

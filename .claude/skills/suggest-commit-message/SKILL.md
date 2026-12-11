@@ -1,6 +1,6 @@
 ---
 name: suggest-commit-message
-description: Use when the owner asks what commit message to use or whether theirs is good. Suggests a message in the repo's style. Never commits.
+description: Use when the user asks for a commit or merge message, e.g. "what would be a good commit message", "suggest a git message", or asks whether their message is good. Not for passing mentions of commits. Never commits.
 ---
 
 # Suggest a commit message

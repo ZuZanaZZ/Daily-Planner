@@ -52,7 +52,7 @@ export function HolidayFields() {
         </div>
       )}
 
-      <p className="ed-hint">Tinted pages use the month's soft colour.</p>
+      <p className="ed-hint">Highlights the date header on those days.</p>
     </>
   );
 }

@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useReducer, type Dispatc
 import { DEFAULT_TEMPLATES } from '../model/defaultTemplates';
 import { DEFAULT_NOTES, type NotesSettings, type PlacedBlock, type TemplateSet, type TemplateSlot } from '../model/types';
 import { Country } from '../model/holidays';
+import type { PunchHoles } from '../model/punchHoles';
 
 export interface Settings {
   year: number;
@@ -14,6 +15,7 @@ export interface Settings {
   weekendColour: true | false;
   holidayColour: true | false;
   holidayCountry: Country;
+  punchHoles: PunchHoles;
 }
 
 export interface State {
@@ -132,6 +134,8 @@ export function normalizeState(raw: unknown, fallback: State): State {
   for (const key of Object.keys(settings.notes) as (keyof NotesSettings)[]) {
     settings.notes[key] = { ...settings.notes[key], ...(savedNotes[key] ?? {}) };
   }
+  // Weeks always start on Monday: there is no control, so ignore an older saved Sunday.
+  settings.weekStart = 1;
   return { templates, settings };
 }
 
@@ -149,7 +153,8 @@ function initialState(): State {
       notes: DEFAULT_NOTES,
       weekendColour: true,
       holidayColour: false,
-      holidayCountry: 'dk'
+      holidayCountry: 'dk',
+      punchHoles: 'none',
     },
   };
   let state = fallback;

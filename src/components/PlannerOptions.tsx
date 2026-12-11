@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { DEFAULT_TEMPLATES } from '../model/defaultTemplates';
 import { normalizeState, useStore } from '../state/store';
 import { HolidayFields } from './HolidayFields';
+import { PunchFields } from './PunchFields';
 
 export function PlannerOptions() {
   const { state, dispatch } = useStore();
@@ -54,6 +55,10 @@ export function PlannerOptions() {
       <div className='ed-options__body'>
         <h4 className="ed-options__title">Weekends and holidays</h4>
         <HolidayFields />
+      </div>
+      <div className='ed-options__body'>
+        <h4 className="ed-options__title">Binder holes</h4>
+        <PunchFields />
       </div>
     </>
   );

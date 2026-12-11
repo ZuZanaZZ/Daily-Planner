@@ -26,7 +26,7 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   };
   let weekNo = 0;
   const lastDayOfWeek = (config.weekStart + 6) % 7;
-  const base = { year: config.year, weekStart: config.weekStart, locale: config.locale };
+  const base = { year: config.year, weekStart: config.weekStart, locale: config.locale, punchHoles: config.punchHoles };
 
   const push = (slot: TemplateSlot, month: number, extra: Partial<PageContext> = {}) => {
     const template = templates[slot];
