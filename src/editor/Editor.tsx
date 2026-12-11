@@ -96,10 +96,10 @@ export function Editor() {
   return (
     <div className="editor">
       <aside className="ed-sidebar">
-        <Section title="Planner">
-          <PlannerFields />
-        </Section>
-        <Section title="Planner settings" defaultOpen={false}>
+        <Section title="Planner settings">
+          <div className="ed-options__body">
+            <PlannerFields />
+          </div>
           <PlannerOptions />
         </Section>
         <Section title="Pages">
