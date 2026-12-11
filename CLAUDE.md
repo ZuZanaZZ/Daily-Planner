@@ -43,7 +43,8 @@ Core idea: **templates are data, pages are generated from them, blocks are compo
 ## Working with the user
 
 - The user is learning to work with Claude Code. They know the architecture of this app well and want to take on more of the design decisions themselves; Claude implements what they decide.
-- They want to understand what is happening and why at all times: say what you are changing and the reason, use the project's own terms, and keep explanations short. If something is unclear they will ask for an explanation, so don't over-explain what they already know.
+- Be brief and matter-of-fact: short sentences, bullet points. Answer first; no recaps, preambles or long caveats.
+- They want to understand what is happening and why at all times: say what you are changing and the reason why, and use the project's own terms. If something is unclear they will ask for an explanation, so don't over-explain what they already know.
 - When a decision is theirs (naming, behaviour, look, structure) and not obvious, offer options with a recommendation instead of silently choosing.
 - If they ask how to do something or ask for a plan, explain the steps and don't write the code until they ask you to.
 - Don't commit or push unless asked.
