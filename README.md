@@ -2,7 +2,8 @@
 
 Design an A5 planner and print a whole year of it.
 
-<!-- Add screenshots of the editor and a printed page, e.g. ![Editor](docs/editor.png) -->
+<img width="1865" height="918" alt="image" src="https://github.com/user-attachments/assets/8aac6136-7788-4116-ba9e-ac6d13108eab" />
+<img width="1858" height="915" alt="image" src="https://github.com/user-attachments/assets/1a197c56-1052-4685-9a9a-2358e66d3e9c" />
 
 Runs in the browser. No backend. Your design is saved in `localStorage`.
 
