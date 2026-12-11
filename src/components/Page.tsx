@@ -1,5 +1,6 @@
 import { memo, type ReactNode, type Ref } from 'react';
 import { BLOCKS } from '../blocks/registry';
+import { holeCentres, PUNCH_PATTERNS } from '../model/punchHoles';
 import { themeVars } from '../model/themes';
 import { contentWidthMm, GRID, PAGE, type Margins, type PageContext, type PageTemplate } from '../model/types';
 
@@ -21,6 +22,7 @@ export const Page = memo(function Page({ template, ctx, margins, side, children,
   const width = contentWidthMm(margins);
   // Weekend / public holiday pages get a pale background in the month's colour.
   const tinted = ctx.isWeekend || Boolean(ctx.holiday);
+  const punch = ctx.punchHoles && ctx.punchHoles !== 'none' ? PUNCH_PATTERNS[ctx.punchHoles] : undefined;
 
   return (
     <div
@@ -62,6 +64,20 @@ export const Page = memo(function Page({ template, ctx, margins, side, children,
         })}
         {children}
       </div>
+      {punch &&
+        holeCentres(punch.gaps, PAGE.height).map((y) => (
+          <div
+            key={y}
+            className="page__hole"
+            style={{
+              top: `${y - punch.diameter / 2}mm`,
+              // The binding edge: left on right-hand pages, right on left-hand pages.
+              [side === 'right' ? 'left' : 'right']: `${punch.edge - punch.diameter / 2}mm`,
+              width: `${punch.diameter}mm`,
+              height: `${punch.diameter}mm`,
+            }}
+          />
+        ))}
     </div>
   );
 });

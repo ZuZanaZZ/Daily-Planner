@@ -12,6 +12,15 @@
   font-size: 3mm;
 }
 
+/* Hollow circle showing where to punch for a binder. */
+.page__hole {
+  position: absolute;
+  box-sizing: border-box;
+  border: 0.25mm solid #bdbdbd;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
 .page--blank {
   width: 148mm;
   height: 210mm;

@@ -29,7 +29,7 @@ export function Editor() {
   const template = state.templates[slot];
   const selected = template.blocks.find((b) => b.id === selectedId) ?? null;
   const rows = contentRows(DEFAULT_MARGINS);
-  const { year, weekStart, sides } = state.settings;
+  const { year, weekStart, sides, punchHoles } = state.settings;
 
   const kind = template.kind;
   const ctx: PageContext = {
@@ -38,6 +38,7 @@ export function Editor() {
     month,
     weekStart,
     locale: LOCALE,
+    punchHoles,
     theme: kind === 'cover' || kind === 'intro' ||kind === 'year' ? DEFAULT_THEME : MONTH_THEMES[month],
     date: kind === 'daily' || kind === 'weekly' ? new Date(year, month, SAMPLE_DAY) : undefined,
     week: kind === 'weekly' ? 1 : undefined,
