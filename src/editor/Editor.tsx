@@ -98,6 +98,7 @@ export function Editor() {
       <aside className="ed-sidebar">
         <Section title="Planner settings">
           <div className="ed-options__body">
+            <h4 className="ed-options__title">General</h4>
             <PlannerFields />
           </div>
           <PlannerOptions />

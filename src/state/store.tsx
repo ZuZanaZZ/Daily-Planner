@@ -134,6 +134,8 @@ export function normalizeState(raw: unknown, fallback: State): State {
   for (const key of Object.keys(settings.notes) as (keyof NotesSettings)[]) {
     settings.notes[key] = { ...settings.notes[key], ...(savedNotes[key] ?? {}) };
   }
+  // Weeks always start on Monday: there is no control, so ignore an older saved Sunday.
+  settings.weekStart = 1;
   return { templates, settings };
 }
 
