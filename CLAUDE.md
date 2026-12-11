@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-"Daily Planner Maker": a local, browser-only app (Vite + React 19 + TypeScript) for designing an A5 daily planner with a snap-to-grid block editor and printing the whole year via the browser's print dialog. No backend, no tests, no linter. Runtime deps are only `react`, `react-dom` and `react-icons` (Lucide set, `react-icons/lu`). The owner deliberately avoids extra dependencies (no date library, no state library, no drag-and-drop library); don't add one without asking.
+"Daily Planner Maker": a local, browser-only app (Vite + React 19 + TypeScript) for designing an A5 daily planner with a snap-to-grid block editor and printing the whole year via the browser's print dialog. No backend, no tests, no linter. Runtime deps are only `react`, `react-dom` and `react-icons` (Lucide set, `react-icons/lu`). The user deliberately avoids extra dependencies (no date library, no state library, no drag-and-drop library); don't add one without asking.
 
 ## Commands
 
@@ -19,8 +19,9 @@ URL params override saved settings, handy for testing: `?year=2027&layout=a5&fli
 Core idea: **templates are data, pages are generated from them, blocks are components that draw themselves from `(ctx, props)`.**
 
 - `src/model/types.ts`: all core types plus geometry constants. Everything is in **mm**: A5 148x210, a 12-column grid with 5 mm rows and 2 mm column gap. Block positions are in grid units. `contentRows(margins)` gives the usable row count (38 with the default margins in `defaultTemplates.ts`).
-- `src/model/defaultTemplates.ts`: the 7 editable page designs (`TemplateSet` slots: cover, year, yearPlan, monthCalendar, monthPlan, daily, notes) and `SLOTS`, the editor metadata per slot (tab section, left/right side, which palette block group opens first).
-- `src/generator/year.ts`: `buildYear(config, templates)` expands the 7 templates into the ordered `PlannerPage[]` for the year (the same daily template reused per date, month spreads, optional notes pages, filler notes pages so spreads start on a left-hand page when double-sided). Even index = right-hand page, odd = left-hand (`sideOf`); the inner (binding) margin flips accordingly.
+- `src/model/defaultTemplates.ts`: the 9 editable page designs (`TemplateSet` slots: cover, intro, year, yearPlan, monthCalendar, monthPlan, weekly, daily, notes) and `SLOTS`, the editor metadata per slot (tab section, left/right side, which palette block group opens first). `BLANK_PAGE` (the page after the cover) is a constant, not a slot, so it has no editor button.
+- `src/generator/year.ts`: `buildYear(config, templates)` expands the templates into the ordered `PlannerPage[]` for the year: cover, blank, intro, year spread, then per month the spread, optional weekly pages, daily pages (the same template reused per date) and optional notes pages, plus filler notes pages so spreads start on a left-hand page when double-sided. Even index = right-hand page, odd = left-hand (`sideOf`); the inner (binding) margin flips accordingly.
+- `src/model/holidays.ts`: own public-holiday tables (CZ, SK, DK) as rules (fixed date or days from Easter); `holidaysFor(country, year)` gives names by date. No date library. `buildYear` puts `isWeekend`/`holiday` on the daily page context, and `Page` tints those pages (`.page--tinted`).
 - `src/generator/imposition.ts`: `cutAndStack()` for A4 printing, two A5 pages per A4 side ("cut the stack in half, put left stack on right stack"). Back sides swap halves; long-edge flip rotates the back (`sheet--rotated`).
 - `src/blocks/registry.ts`: one `BlockDef` per block drives three things at once: the palette (label/icon/group), `Page` rendering (`Component`, `defaultProps` merged under saved `props`), and the properties panel form (`fields`). Adding a block = component in `src/blocks/`, entry in `defs`, optional icon in `editor/icons.tsx`; no other file needs to change. Style blocks with the theme CSS variables (`var(--page-primary)`, `--page-accent`, `--page-soft`, `--page-line`) so they follow monthly colours (`src/model/themes.ts`).
 - `src/components/Page.tsx`: renders one template as a CSS grid; shared by the editor and the preview. `EditorCanvas` wraps it and overlays transparent `.ed-item` boxes in the same grid cells to receive drag/resize.
@@ -35,4 +36,14 @@ Core idea: **templates are data, pages are generated from them, blocks are compo
 - Cursor choice is intentional: `grab` everywhere in the editor, including while dragging (Chrome's `grabbing` cursor is an invisible white blob on Windows).
 - Saved block props override registry defaults, so changing a block's `defaultProps` won't affect blocks already placed on a saved design.
 - The locale `'en-GB'` is hard-coded in `App.tsx`, `Editor.tsx` and `YearView.tsx`.
-- The owner is learning and often wants to write code themselves: when asked for a tutorial or explanation, describe the steps instead of writing the code, and don't commit unless asked.
+- CSS variables: `--ui-*` tokens (global.css) for the editor UI, `--page-*` (set per page from the month theme, plus `--page-block-padding`) inside pages. Block rows indent with `--page-block-padding`.
+- Sidebar sections use the collapsible `Section` component; extra planner options live in `PlannerOptions.tsx` ("Planner settings"), printing options in `SettingsMenu.tsx` ("Printing settings"). Adding a setting touches `Settings`, `initialState`, `PlannerConfig` and three places in `App.tsx` (see the `add-new` skill).
+- Project skills in `.claude/skills/`: `add-new` (setting, page type, block, holiday country), `print-check`, `update-claude-md`, `suggest-commit-message`.
+
+## Working with the user
+
+- The user is learning to work with Claude Code. They know the architecture of this app well and want to take on more of the design decisions themselves; Claude implements what they decide.
+- They want to understand what is happening and why at all times: say what you are changing and the reason, use the project's own terms, and keep explanations short. If something is unclear they will ask for an explanation, so don't over-explain what they already know.
+- When a decision is theirs (naming, behaviour, look, structure) and not obvious, offer options with a recommendation instead of silently choosing.
+- If they ask how to do something or ask for a plan, explain the steps and don't write the code until they ask you to.
+- Don't commit or push unless asked.
