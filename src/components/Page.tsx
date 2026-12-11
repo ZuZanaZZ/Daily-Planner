@@ -1,6 +1,6 @@
 import { memo, type ReactNode, type Ref } from 'react';
 import { BLOCKS } from '../blocks/registry';
-import { holeCentres, PUNCH_PATTERNS } from '../model/punchHoles';
+import { holeCentres, marginsFor, PUNCH_PATTERNS } from '../model/punchHoles';
 import { themeVars } from '../model/themes';
 import { contentWidthMm, GRID, PAGE, type Margins, type PageContext, type PageTemplate } from '../model/types';
 
@@ -17,9 +17,10 @@ interface Props {
 
 /** Memoised: a page only re-renders when its own design or date changes. */
 export const Page = memo(function Page({ template, ctx, margins, side, children, contentRef }: Props) {
-  const padLeft = side === 'right' ? margins.inner : margins.outer;
-  const padRight = side === 'right' ? margins.outer : margins.inner;
-  const width = contentWidthMm(margins);
+  const fitted = marginsFor(margins, ctx.punchHoles);
+  const padLeft = side === 'right' ? fitted.inner : fitted.outer;
+  const padRight = side === 'right' ? fitted.outer : fitted.inner;
+  const width = contentWidthMm(fitted);
   // Weekend / public holiday pages get a pale background in the month's colour.
   const tinted = ctx.isWeekend || Boolean(ctx.holiday);
   const punch = ctx.punchHoles && ctx.punchHoles !== 'none' ? PUNCH_PATTERNS[ctx.punchHoles] : undefined;
