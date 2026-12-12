@@ -93,23 +93,48 @@
 
 /* --- palette --- */
 
-.ed-palette details,
 .ed-fold {
   margin-bottom: 8px;
 }
 
-.ed-options__body {
+/* Folding group inside "Planner settings": small grey title, chevron on the right. */
+.ed-sub {
   margin-top: 8px;
 }
 
-/* Small heading for each group of settings inside "Planner settings". */
-.ed-options__title {
-  margin: 0 0 8px;
+.ed-sub > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
   font-size: var(--ui-text-sm);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ui-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.ed-sub > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ed-sub > summary::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background-color: var(--ui-muted);
+  mask: var(--ui-chevron) center / contain no-repeat;
+  transition: rotate 0.15s;
+}
+
+.ed-sub[open] > summary {
+  margin-bottom: 8px;
+}
+
+.ed-sub[open] > summary::after {
+  rotate: 180deg;
 }
 
 /* Repeating tasks: folds inside folds (frequency group > task). */
@@ -146,15 +171,14 @@
   text-overflow: ellipsis;
 }
 
-.ed-options__body + .ed-options__body {
-  margin-top: 14px;
-  padding-top: 14px;
+.ed-sub + .ed-sub {
+  margin-top: 6px;
+  padding-top: 6px;
   border-top: 1px solid var(--ui-border-soft);
 }
 
-/* Section headers look like the dropdown buttons: border, rounded corners,
-   chevron on the right that flips when the section is open. */
-.ed-palette summary,
+/* Folds in the repeating tasks list look like dropdown buttons: border, rounded corners,
+   chevron on the right that flips when the fold is open. */
 .ed-fold > summary {
   display: flex;
   align-items: center;
@@ -168,12 +192,10 @@
   list-style: none;
 }
 
-.ed-palette summary::-webkit-details-marker,
 .ed-fold > summary::-webkit-details-marker {
   display: none;
 }
 
-.ed-palette summary::after,
 .ed-fold > summary::after {
   content: '';
   width: 14px;
@@ -183,19 +205,16 @@
   transition: rotate 0.15s;
 }
 
-.ed-palette summary:hover,
 .ed-fold > summary:hover {
   border-color: var(--ui-primary-light);
 }
 
-.ed-palette details[open] > summary,
 .ed-fold[open] > summary {
   border-color: var(--ui-primary);
   background: var(--ui-primary-soft);
   color: var(--ui-primary-dark);
 }
 
-.ed-palette details[open] > summary::after,
 .ed-fold[open] > summary::after {
   rotate: 180deg;
 }

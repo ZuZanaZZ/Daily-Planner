@@ -9,6 +9,7 @@ import { newBlockId, useStore } from '../state/store';
 import { NotesFields } from '../components/NotesFields';
 import { PlannerFields } from '../components/PlannerFields';
 import { Section } from '../components/Section';
+import { SubSection } from '../components/SubSection';
 import { PlannerOptions } from '../components/PlannerOptions'
 import { BlockPalette } from './BlockPalette';
 import { BlockIcon } from './icons';
@@ -99,10 +100,9 @@ export function Editor() {
     <div className="editor">
       <aside className="ed-sidebar">
         <Section title="Planner settings">
-          <div className="ed-options__body">
-            <h4 className="ed-options__title">General</h4>
+          <SubSection title="General">
             <PlannerFields />
-          </div>
+          </SubSection>
           <PlannerOptions />
         </Section>
         <Section title="Pages">

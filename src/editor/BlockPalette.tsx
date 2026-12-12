@@ -3,6 +3,7 @@ import type { BlockGroup } from '../model/types';
 import { BlockIcon } from './icons';
 import { paletteDrag } from './layout';
 import { useState } from 'react';
+import { SubSection } from '../components/SubSection';
 
 const GROUP_LABEL: Record<BlockGroup, string> = {
   daily: 'Daily',
@@ -62,12 +63,11 @@ export function BlockPalette({ group, onAdd }: Props) {
         )
       ) : (
         ALL_GROUPS.map((g) => (
-          <details key={g} open={g === group || g === 'general'}>
-            <summary>{GROUP_LABEL[g]}</summary>
+          <SubSection key={g} title={GROUP_LABEL[g]} defaultOpen={g === group || g === 'general'}>
             <div className="ed-palette__items">
               {BLOCK_LIST.filter((d) => d.group === g).map((d) => renderItem(d))}
             </div>
-          </details>
+          </SubSection>
         ))
       )}
     </div>
