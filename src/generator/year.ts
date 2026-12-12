@@ -2,6 +2,7 @@ import { daysInMonth } from './calendar';
 import { DEFAULT_THEME, MONTH_THEMES } from '../model/themes';
 import { BLANK_PAGE } from '../model/defaultTemplates';
 import { holidaysFor } from '../model/holidays';
+import { repeatsFor } from '../model/repeats';
 import type {
   NotesPlacement,
   PageContext,
@@ -70,6 +71,7 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
         date,
         isWeekend: config.weekendColour && weekend,
         holiday: holidays.get(`${m}-${d}`),
+        repeats: repeatsFor(config.repeats, date),
       });
       for (let i = 0; i < notesAt('day'); i++) push('notes', m);
 

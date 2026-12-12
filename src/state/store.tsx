@@ -3,6 +3,7 @@ import { DEFAULT_TEMPLATES } from '../model/defaultTemplates';
 import { DEFAULT_NOTES, type NotesSettings, type PlacedBlock, type TemplateSet, type TemplateSlot } from '../model/types';
 import { Country } from '../model/holidays';
 import type { PunchHoles } from '../model/punchHoles';
+import type { RepeatItem } from '../model/repeats';
 
 export interface Settings {
   year: number;
@@ -16,6 +17,7 @@ export interface Settings {
   holidayColour: true | false;
   holidayCountry: Country;
   punchHoles: PunchHoles;
+  repeats: RepeatItem[]; // tasks that repeat, shown in the daily to-do
 }
 
 export interface State {
@@ -136,6 +138,8 @@ export function normalizeState(raw: unknown, fallback: State): State {
   }
   // Weeks always start on Monday: there is no control, so ignore an older saved Sunday.
   settings.weekStart = 1;
+  // The repeats list must be an array, whatever an old or hand-edited file holds.
+  if (!Array.isArray(settings.repeats)) settings.repeats = [];
   return { templates, settings };
 }
 
@@ -155,6 +159,7 @@ function initialState(): State {
       holidayColour: false,
       holidayCountry: 'dk',
       punchHoles: 'none',
+      repeats: [],
     },
   };
   let state = fallback;

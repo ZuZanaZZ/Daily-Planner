@@ -1,0 +1,122 @@
+import { useState } from 'react';
+import { FREQUENCIES, newRepeat, type RepeatFrequency, type RepeatItem } from '../model/repeats';
+import { useStore } from '../state/store';
+
+// Monday first, values are Date.getDay() numbers.
+const WEEKDAYS = [
+  { value: 1, label: 'Monday' },
+  { value: 2, label: 'Tuesday' },
+  { value: 3, label: 'Wednesday' },
+  { value: 4, label: 'Thursday' },
+  { value: 5, label: 'Friday' },
+  { value: 6, label: 'Saturday' },
+  { value: 0, label: 'Sunday' },
+];
+
+const MONTHS = Array.from({ length: 12 }, (_, m) =>
+  new Date(2000, m, 1).toLocaleString('en-GB', { month: 'long' }),
+);
+
+/**
+ * List editor for tasks that repeat; they appear in the daily to-do block.
+ * One fold per frequency, and inside it one fold per task (closed, so long lists stay short).
+ */
+export function RepeatFields() {
+  const { state, dispatch } = useStore();
+  const { repeats } = state.settings;
+  // The task just added opens by itself (and so does its group); all others start closed.
+  const [justAdded, setJustAdded] = useState<string | null>(null);
+
+  const save = (next: RepeatItem[]) => dispatch({ type: 'setSettings', settings: { repeats: next } });
+  const update = (id: string, patch: Partial<RepeatItem>) =>
+    save(repeats.map((r) => (r.id === id ? { ...r, ...patch } : r)));
+  const add = (frequency: RepeatFrequency) => {
+    const item = newRepeat(frequency);
+    setJustAdded(item.id);
+    save([...repeats, item]);
+  };
+
+  return (
+    <>
+      {FREQUENCIES.map(({ value, label }) => {
+        const items = repeats.filter((r) => r.frequency === value);
+        return (
+          <details key={value} className="ed-fold" open={items.some((r) => r.id === justAdded)}>
+            <summary>
+              <span className="ed-fold__title">
+                {label}
+                <span className="ed-fold__count">{items.length || ''}</span>
+              </span>
+            </summary>
+            <div className="ed-fold__body">
+              {items.map((r) => (
+                <details key={r.id} className="ed-fold" open={r.id === justAdded}>
+                  <summary>
+                    <span className="ed-fold__title">{r.text.trim() || 'New task'}</span>
+                  </summary>
+                  <div className="ed-fold__body">
+                    <div className="fields">
+                      <label className="field field--wide">
+                        <span>Task</span>
+                        <input
+                          type="text"
+                          value={r.text}
+                          placeholder="e.g. Pay rent"
+                          onChange={(e) => update(r.id, { text: e.target.value })}
+                        />
+                      </label>
+
+                      {value === 'weekly' && (
+                        <label className="field field--wide">
+                          <span>On</span>
+                          <select value={r.weekday} onChange={(e) => update(r.id, { weekday: Number(e.target.value) })}>
+                            {WEEKDAYS.map((w) => (
+                              <option key={w.value} value={w.value}>
+                                {w.label}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      )}
+
+                      {value === 'yearly' && (
+                        <label className="field">
+                          <span>Month</span>
+                          <select value={r.month} onChange={(e) => update(r.id, { month: Number(e.target.value) })}>
+                            {MONTHS.map((name, m) => (
+                              <option key={m} value={m}>
+                                {name}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      )}
+
+                      {(value === 'monthly' || value === 'yearly') && (
+                        <label className="field">
+                          <span>Day</span>
+                          <input
+                            type="number"
+                            min={1}
+                            max={31}
+                            value={r.day}
+                            onChange={(e) =>
+                              update(r.id, { day: Math.max(1, Math.min(31, Math.floor(Number(e.target.value)) || 1)) })
+                            }
+                          />
+                        </label>
+                      )}
+                    </div>
+                    <button onClick={() => save(repeats.filter((x) => x.id !== r.id))}>Remove</button>
+                  </div>
+                </details>
+              ))}
+              <button onClick={() => add(value)}>Add {label.toLowerCase()} task</button>
+            </div>
+          </details>
+        );
+      })}
+      <p className="ed-hint">Shown first in the daily to-do block on the days they fall on.</p>
+    </>
+  );
+}

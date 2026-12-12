@@ -205,6 +205,14 @@
   border-radius: 0.8mm;
 }
 
+.blk-todo__text {
+  margin-left: 2mm;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 3.2mm;
+}
+
 /* --- notes --- */
 
 .blk-notes__paper {

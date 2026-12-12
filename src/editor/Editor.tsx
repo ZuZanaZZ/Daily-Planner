@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { BLOCKS } from '../blocks/registry';
 import { monthName } from '../generator/calendar';
 import { DEFAULT_MARGINS, PAGE_SECTIONS, SLOTS } from '../model/defaultTemplates';
+import { repeatsFor } from '../model/repeats';
 import { DEFAULT_THEME, MONTH_THEMES } from '../model/themes';
 import { contentRows, GRID, type PageContext, type TemplateSlot } from '../model/types';
 import { newBlockId, useStore } from '../state/store';
@@ -29,7 +30,7 @@ export function Editor() {
   const template = state.templates[slot];
   const selected = template.blocks.find((b) => b.id === selectedId) ?? null;
   const rows = contentRows(DEFAULT_MARGINS);
-  const { year, weekStart, sides, punchHoles } = state.settings;
+  const { year, weekStart, sides, punchHoles, repeats } = state.settings;
 
   const kind = template.kind;
   const ctx: PageContext = {
@@ -42,6 +43,7 @@ export function Editor() {
     theme: kind === 'cover' || kind === 'intro' ||kind === 'year' ? DEFAULT_THEME : MONTH_THEMES[month],
     date: kind === 'daily' || kind === 'weekly' ? new Date(year, month, SAMPLE_DAY) : undefined,
     week: kind === 'weekly' ? 1 : undefined,
+    repeats: kind === 'daily' ? repeatsFor(repeats, new Date(year, month, SAMPLE_DAY)) : undefined,
   };
 
   const addBlock = (type: string) => {

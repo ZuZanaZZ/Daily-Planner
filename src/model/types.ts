@@ -1,4 +1,5 @@
 import type { PunchHoles } from './punchHoles';
+import type { RepeatItem } from './repeats';
 import { Country } from "./holidays";
 
 // Page geometry is in millimetres so the screen preview matches the print.
@@ -80,6 +81,7 @@ export interface PlannerConfig {
   holidayColour: true | false;
   holidayCountry: Country;
   punchHoles: PunchHoles;
+  repeats: RepeatItem[];
 }
 
 /** Where extra notes pages go, and how many at each spot. */
@@ -113,4 +115,5 @@ export interface PageContext {
   isWeekend?: boolean; // Saturday or Sunday, daily pages only
   holiday?: string; // name of the public holiday, if there is one
   punchHoles?: PunchHoles; // binder hole pattern drawn on the page
+  repeats?: string[]; // repeating tasks due on this date, daily pages only
 }

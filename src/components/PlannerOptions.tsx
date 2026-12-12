@@ -3,6 +3,7 @@ import { DEFAULT_TEMPLATES } from '../model/defaultTemplates';
 import { normalizeState, useStore } from '../state/store';
 import { HolidayFields } from './HolidayFields';
 import { PunchFields } from './PunchFields';
+import { RepeatFields } from './RepeatFields';
 
 export function PlannerOptions() {
   const { state, dispatch } = useStore();
@@ -55,6 +56,10 @@ export function PlannerOptions() {
       <div className='ed-options__body'>
         <h4 className="ed-options__title">Weekends and holidays</h4>
         <HolidayFields />
+      </div>
+      <div className='ed-options__body'>
+        <h4 className="ed-options__title">Repeating tasks</h4>
+        <RepeatFields />
       </div>
       <div className='ed-options__body'>
         <h4 className="ed-options__title">Binder holes</h4>
