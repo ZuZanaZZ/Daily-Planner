@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { LuChevronDown } from 'react-icons/lu';
 import { useStore } from '../state/store';
+import { PunchFields } from './PunchFields';
 
 interface Props {
   pageCount: number;
@@ -80,6 +81,9 @@ export function SettingsMenu({ pageCount }: Props) {
                   </select>
                 </label>
               )}
+            </div>
+            <div className="menu__group">
+              <PunchFields />
             </div>
             <p className="menu__info">
               {pageCount} A5 pages · {sheets} {layout === 'a4' ? 'A4' : 'A5'} sheets

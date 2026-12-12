@@ -314,6 +314,10 @@ body {
   flex: 1;
 }
 
+.menu__group {
+  margin-top: 8px;
+}
+
 .menu__info {
   margin: 8px 0 0;
   font-size: var(--ui-text-sm);
