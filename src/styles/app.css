@@ -237,13 +237,14 @@ body {
     color: var(--ui-faint);
 }
 
+.field input:focus,
 .field select:focus,
+.ed-fold > summary:focus,
 .ed-field select:focus,
 .ed-field input[type='text']:focus,
 .ed-palette input[type='text']:focus,
 .ed-palette summary:focus,
 .ed-stage__bar select:focus{
-    outline: none;
     border-color: var(--ui-primary);
 }
 

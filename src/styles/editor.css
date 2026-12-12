@@ -202,12 +202,8 @@
   rotate: 180deg;
 }
 
-.ed-section > summary:focus {
-  outline: none;
-}
-
+/* Plain titles have no box, so their ring sits outside (the rest use the inset ring in global.css). */
 .ed-section > summary:focus-visible {
-  outline: 2px solid var(--ui-primary-light);
   outline-offset: 2px;
   border-radius: var(--ui-radius-sm);
 }

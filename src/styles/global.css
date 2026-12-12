@@ -41,3 +41,10 @@
   /* typeface */
   --ui-font: system-ui, sans-serif;
 }
+
+/* One keyboard focus ring for every control: 2px purple, drawn inside the edge so
+   neighbours and scroll areas can't clip it. Checkboxes (app.css) are the one exception. */
+:focus-visible {
+  outline: 2px solid var(--ui-primary-light);
+  outline-offset: -2px;
+}
