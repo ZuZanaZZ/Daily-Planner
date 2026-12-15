@@ -2,7 +2,7 @@ import { daysInMonth } from './calendar';
 import { DEFAULT_THEME, MONTH_THEMES } from '../model/themes';
 import { BLANK_PAGE } from '../model/defaultTemplates';
 import { holidaysFor } from '../model/holidays';
-import { repeatsFor } from '../model/repeats';
+import { repeatsFor, todoSlots } from '../model/repeats';
 import type {
   NotesPlacement,
   PageContext,
@@ -67,13 +67,20 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
     for (let d = 1; d <= days; d++) {
       const date = new Date(config.year, m, d);
       const weekend = date.getDay() === 0 || date.getDay() === 6;
+      const due = repeatsFor(config.repeats, date);
       push('daily', m, {
         date,
         isWeekend: config.weekendColour && weekend,
         holiday: holidays.get(`${m}-${d}`),
-        repeats: repeatsFor(config.repeats, date),
+        repeats: due,
       });
-      for (let i = 0; i < notesAt('day'); i++) push('notes', m);
+      // Tasks that don't fit the daily to-do carry on in the to-do blocks of the notes pages after it.
+      let used = todoSlots(templates.daily.blocks).capacity;
+      const notesCapacity = todoSlots(templates.notes.blocks).capacity;
+      for (let i = 0; i < notesAt('day'); i++) {
+        push('notes', m, { repeats: due.slice(used, used + notesCapacity) });
+        used += notesCapacity;
+      }
 
       // A week ends on its last weekday; the final days of the year close the last week.
       const endOfWeek = date.getDay() === lastDayOfWeek || (m === 11 && d === days);

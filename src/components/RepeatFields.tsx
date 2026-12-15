@@ -117,6 +117,10 @@ export function RepeatFields() {
         );
       })}
       <p className="ed-hint">Shown first in the daily to-do block on the days they fall on.</p>
+      <p className="ed-hint">
+        Many tasks? Turn on notes pages "After every day" (Pages section). Tasks that don't fit carry on in their to-do
+        blocks.
+      </p>
     </>
   );
 }

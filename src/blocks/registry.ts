@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { BlockGroup, PageContext } from '../model/types';
+import { TODO_SPACING } from '../model/repeats';
 import { Header } from './Header';
 import { TodoList } from './TodoList';
 import { Notes } from './Notes';
@@ -244,7 +245,7 @@ const defs: BlockDef[] = [
     icon: 'todo',
     group: 'general',
     defaultSize: { w: 6, h: 14 },
-    defaultProps: { title: 'To do', spacing: 6, checkboxes: true },
+    defaultProps: { title: 'To do', spacing: TODO_SPACING, checkboxes: true },
     fields: [
       title(),
       { key: 'spacing', label: 'Line spacing (mm)', kind: 'number', min: 4, max: 12, step: 0.5 },

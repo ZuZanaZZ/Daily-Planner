@@ -133,6 +133,12 @@
   margin-bottom: 8px;
 }
 
+/* Plain titles have no box, so their ring sits outside, like the section titles. */
+.ed-sub > summary:focus-visible {
+  outline-offset: 2px;
+  border-radius: var(--ui-radius-sm);
+}
+
 .ed-sub[open] > summary::after {
   rotate: 180deg;
 }

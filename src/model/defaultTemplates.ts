@@ -134,12 +134,19 @@ const daily: PageTemplate = {
   ],
 };
 
-/** Filler page so month spreads always open on a left-hand page. */
+/**
+ * Notes page, also the filler that makes month spreads open on a left-hand page.
+ * The to-do blocks carry on the repeating tasks that didn't fit the daily page.
+ */
 const notes: PageTemplate = {
   id: 'notes',
-  name: 'Notes filler',
+  name: 'Notes',
   kind: 'notes',
-  blocks: [{ id: 'n', type: 'notes', x: 0, y: 0, w: 12, h: 38, props: { title: 'Notes', style: 'dotted' } }],
+  blocks: [
+    { id: 't1', type: 'todo', x: 0, y: 0, w: 6, h: 8, props: {} },
+    { id: 't2', type: 'todo', x: 6, y: 0, w: 6, h: 8, props: {} },
+    { id: 'n', type: 'notes', x: 0, y: 9, w: 12, h: 29, props: { title: 'Notes', style: 'dotted' } },
+  ],
 };
 
 export const DEFAULT_TEMPLATES: TemplateSet = { cover, intro, year, yearPlan, monthCalendar, monthPlan, weekly, daily, notes };

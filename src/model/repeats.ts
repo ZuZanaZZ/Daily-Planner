@@ -1,3 +1,5 @@
+import { GRID, type PlacedBlock } from './types';
+
 /** A task that comes back on a schedule, e.g. "Pay rent" every month on the 1st. */
 export type RepeatFrequency = 'daily' | 'weekly' | 'monthly' | 'yearly';
 
@@ -46,6 +48,33 @@ export function isDue(item: RepeatItem, date: Date): boolean {
 
 function lastDay(year: number, month: number): number {
   return new Date(year, month + 1, 0).getDate();
+}
+
+/** Defaults of the to-do block; the block registry uses the same numbers. */
+export const TODO_SPACING = 6;
+export const TODO_TITLE_MM = 6;
+
+/** How many lines a to-do block has. */
+export function todoRows(heightMm: number, spacing: number, titled: boolean): number {
+  return Math.max(0, Math.floor((heightMm - (titled ? TODO_TITLE_MM : 0)) / spacing));
+}
+
+/**
+ * Where each to-do block starts in the page's list of repeating tasks. Blocks are
+ * filled in reading order (top to bottom, left to right), so the first block takes
+ * the first tasks and the next one carries on. `capacity` is the total number of lines.
+ */
+export function todoSlots(blocks: PlacedBlock[]): { offsets: Map<string, number>; capacity: number } {
+  const offsets = new Map<string, number>();
+  let capacity = 0;
+  const todos = blocks.filter((b) => b.type === 'todo').sort((a, b) => a.y - b.y || a.x - b.x);
+  for (const b of todos) {
+    offsets.set(b.id, capacity);
+    const spacing = Number(b.props.spacing) || TODO_SPACING;
+    const titled = (b.props.title ?? 'To do') !== '';
+    capacity += todoRows(b.h * GRID.rowMm, spacing, titled);
+  }
+  return { offsets, capacity };
 }
 
 /** Texts of the items due on a date, in list order; empty texts are skipped. */

@@ -1,11 +1,16 @@
+import { todoRows } from '../model/repeats';
 import type { BlockProps } from './registry';
 
-const TITLE_MM = 6;
-
-export function TodoList({ ctx, props, heightMm }: BlockProps<{ title: string; spacing: number; checkboxes: boolean }>) {
-  const rows = Math.max(0, Math.floor((heightMm - (props.title ? TITLE_MM : 0)) / props.spacing));
-  // Repeating tasks fill the first rows; whatever doesn't fit is left out.
-  const repeats = (ctx.repeats ?? []).slice(0, rows);
+export function TodoList({
+  ctx,
+  props,
+  heightMm,
+}: BlockProps<{ title: string; spacing: number; checkboxes: boolean; repeatsFrom?: number }>) {
+  const rows = todoRows(heightMm, props.spacing, Boolean(props.title));
+  // Repeating tasks fill the first lines. `repeatsFrom` is where this block starts when
+  // the page has several to-do blocks (the first one takes the first tasks, the next carries on).
+  const from = props.repeatsFrom ?? 0;
+  const repeats = (ctx.repeats ?? []).slice(from, from + rows);
   return (
     <div className="blk-box">
       {props.title && <div className="blk-title">{props.title}</div>}

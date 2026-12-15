@@ -1,5 +1,6 @@
 import { memo, type ReactNode, type Ref } from 'react';
 import { BLOCKS } from '../blocks/registry';
+import { todoSlots } from '../model/repeats';
 import { holeCentres, marginsFor, PUNCH_PATTERNS } from '../model/punchHoles';
 import { themeVars } from '../model/themes';
 import { contentWidthMm, GRID, PAGE, type Margins, type PageContext, type PageTemplate } from '../model/types';
@@ -34,6 +35,8 @@ export const Page = memo(function Page({ template, ctx, margins, side, children,
         b.h === header.h &&
         (b.x === header.x + header.w || b.x + b.w === header.x),
     );
+  // Where each to-do block starts in the page's repeating tasks.
+  const todoOffsets = todoSlots(template.blocks).offsets;
   const punch = ctx.punchHoles && ctx.punchHoles !== 'none' ? PUNCH_PATTERNS[ctx.punchHoles] : undefined;
 
   return (
@@ -76,7 +79,7 @@ export const Page = memo(function Page({ template, ctx, margins, side, children,
             >
               <Component
                 ctx={ctx}
-                props={{ ...def.defaultProps, ...b.props }}
+                props={{ ...def.defaultProps, ...b.props, ...(b.type === 'todo' && { repeatsFrom: todoOffsets.get(b.id) }) }}
                 widthMm={(width * b.w) / GRID.cols}
                 heightMm={b.h * GRID.rowMm}
               />
