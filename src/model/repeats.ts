@@ -79,6 +79,41 @@ export function todoSlots(blocks: PlacedBlock[]): { offsets: Map<string, number>
   return { offsets, capacity };
 }
 
+const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** 1 -> "1st", 2 -> "2nd", 11 -> "11th". */
+function ordinal(n: number): string {
+  const lastTwo = n % 100;
+  if (lastTwo >= 11 && lastTwo <= 13) return `${n}th`;
+  return `${n}${({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th'}`;
+}
+
+/** Weekly tasks for a weekly page, Monday first, each with its weekday ("Clean · Mon"). */
+export function repeatsForWeek(items: RepeatItem[]): string[] {
+  const monFirst = (d: number) => (d + 6) % 7; // Sunday goes last
+  return items
+    .filter((i) => i.frequency === 'weekly' && i.text.trim())
+    .sort((a, b) => monFirst(a.weekday) - monFirst(b.weekday))
+    .map((i) => `${i.text.trim()} · ${WEEKDAY_SHORT[i.weekday]}`);
+}
+
+/** Monthly tasks plus the yearly tasks of that month for a monthly page, by day ("Pay rent · 1st"). */
+export function repeatsForMonth(items: RepeatItem[], month: number): string[] {
+  return items
+    .filter((i) => i.text.trim() && (i.frequency === 'monthly' || (i.frequency === 'yearly' && i.month === month)))
+    .sort((a, b) => a.day - b.day)
+    .map((i) => `${i.text.trim()} · ${ordinal(i.day)}`);
+}
+
+/** All yearly tasks for a yearly page, by date ("Mum's birthday · 14 Mar"). */
+export function repeatsForYear(items: RepeatItem[]): string[] {
+  return items
+    .filter((i) => i.frequency === 'yearly' && i.text.trim())
+    .sort((a, b) => a.month - b.month || a.day - b.day)
+    .map((i) => `${i.text.trim()} · ${i.day} ${MONTH_SHORT[i.month]}`);
+}
+
 /** Rarest first, so if something has to be left out it is an everyday habit, not a birthday. */
 const PRIORITY: Record<RepeatFrequency, number> = { yearly: 0, monthly: 1, weekly: 2, daily: 3 };
 
