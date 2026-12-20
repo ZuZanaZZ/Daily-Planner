@@ -77,7 +77,8 @@ const yearPlan: PageTemplate = {
   name: 'Yearly · right page',
   kind: 'year',
   blocks: [
-    { id: 'y', type: 'yearPixels', x: 0, y: 0, w: 12, h: 38, props: {} },
+    { id: 'y', type: 'yearPixels', x: 0, y: 1, w: 7, h: 37, props: {} },
+    { id: 't', type: 'todo', x: 7, y: 1, w: 5, h: 37, props: { title: 'To do this year' } },
   ],
 };
 
@@ -97,9 +98,9 @@ const monthPlan: PageTemplate = {
   name: 'Monthly · right page',
   kind: 'month-plan',
   blocks: [
-    { id: 'ht', type: 'habitTracker', x: 0, y: 0, w: 12, h: 18, props: {} },
+    { id: 'ht', type: 'habitTracker', x: 0, y: 1, w: 12, h: 17, props: {} },
     { id: 'wf', type: 'weekList', x: 0, y: 19, w: 6, h: 19, props: {} },
-    { id: 't', type: 'todo', x: 6, y: 19, w: 6, h: 19, props: { title: 'Month to do' } },
+    { id: 't', type: 'todo', x: 6, y: 19, w: 6, h: 19, props: { title: 'To do this month' } },
   ],
 };
 
@@ -111,7 +112,7 @@ const weekly: PageTemplate = {
     { id: 'h', type: 'header', x: 0, y: 0, w: 12, h: 4, props: {} },
     { id: 'p', type: 'priorities', x: 0, y: 5, w: 6, h: 7, props: { title: 'Top 3 this week' } },
     { id: 'n', type: 'gratitude', x: 6, y: 5, w: 6, h: 7, props: { title: 'Next week', labels: '1, 2, 3' } },
-    { id: 't', type: 'todo', x: 0, y: 13, w: 12, h: 13, props: { title: 'This week' } },
+    { id: 't', type: 'todo', x: 0, y: 13, w: 12, h: 15, props: { title: 'To do this week' } },
     { id: 'l', type: 'notes', x: 0, y: 28, w: 6, h: 10, props: { title: 'Notes', style: 'lined', spacing: 6 } },
     { id: 'hb', type: 'habitsDaily', x: 6, y: 28, w: 6, h: 6, props: { title: 'Habit review' } },
     { id: 'm', type: 'mood', x: 6, y: 34, w: 6, h: 4, props: { title: 'Mood of the week' } },
@@ -123,8 +124,8 @@ const daily: PageTemplate = {
   name: 'Daily',
   kind: 'daily',
   blocks: [
-    { id: 'h', type: 'header', x: 0, y: 0, w: 7, h: 4, props: {} },
-    { id: 'w', type: 'weekStrip', x: 7, y: 0, w: 5, h: 4, props: {} },
+    { id: 'h', type: 'header', x: 0, y: 0, w: 6, h: 4, props: {} },
+    { id: 'w', type: 'weekStrip', x: 6, y: 0, w: 6, h: 4, props: {} },
     { id: 's', type: 'schedule', x: 0, y: 5, w: 6, h: 29, props: {} },
     { id: 'p', type: 'priorities', x: 6, y: 5, w: 6, h: 7, props: {} },
     { id: 't', type: 'todo', x: 6, y: 12, w: 6, h: 14, props: {} },
