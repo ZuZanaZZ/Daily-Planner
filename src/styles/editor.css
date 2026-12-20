@@ -24,7 +24,6 @@
   margin: 18px 0 8px;
   font-size: var(--ui-text-md);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--ui-primary);
 }
 
@@ -110,7 +109,6 @@
   font-size: var(--ui-text-sm);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--ui-muted);
   cursor: pointer;
   list-style: none;
@@ -264,7 +262,6 @@
   font-size: var(--ui-text-md);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--ui-primary);
   cursor: pointer;
   list-style: none;
@@ -475,7 +472,7 @@ select:open::picker-icon {
   color: var(--ui-on-primary);
   font-family: var(--ui-font);
   font-size: 2.4mm;
-  letter-spacing: normal; /* the label sits inside the page but belongs to the editor UI */
+  letter-spacing: var(--ui-letter-spacing); /* the label sits inside the page (which has its own spacing) but belongs to the editor UI */
   white-space: nowrap;
 }
 
@@ -527,7 +524,6 @@ body.drag-resize * {
 
 .ed-props h3 {
   text-transform: none;
-  letter-spacing: 0;
   font-size: var(--ui-text-md);
   color: var(--ui-text);
 }

@@ -15,7 +15,7 @@ body {
   margin: 0;
   background: var(--ui-bg);
   font-family: var(--ui-font);
-  letter-spacing: -0.03em; /* fixed for the editor UI, independent of the page font */
+  letter-spacing: var(--ui-letter-spacing); /* fixed for the editor UI, independent of the page font */
   color: var(--ui-text);
 }
 
@@ -302,7 +302,6 @@ body {
   margin: 0 0 8px;
   font-size: var(--ui-text-sm);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--ui-primary);
 }
 
