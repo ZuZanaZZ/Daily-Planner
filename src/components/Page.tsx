@@ -1,5 +1,6 @@
 import { memo, type ReactNode, type Ref } from 'react';
 import { BLOCKS } from '../blocks/registry';
+import { ShapeLayer } from './ShapeLayer';
 import { todoSlots } from '../model/repeats';
 import { holeCentres, marginsFor, PUNCH_PATTERNS } from '../model/punchHoles';
 import { themeVars } from '../model/themes';
@@ -49,6 +50,7 @@ export const Page = memo(function Page({ template, ctx, margins, side, children,
         padding: `${margins.top}mm ${padRight}mm ${margins.bottom}mm ${padLeft}mm`,
       }}
     >
+      {ctx.shapes && <ShapeLayer shapes={ctx.shapes} />}
       <div
         ref={contentRef}
         className="page__content"

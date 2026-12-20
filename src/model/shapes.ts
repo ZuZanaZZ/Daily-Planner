@@ -1,0 +1,79 @@
+import type { PageKind, PageShapes } from './types';
+
+/** Lucide icon names (react-icons/lu, without the "Lu" prefix) that belong to each month. January = index 0. */
+export const MONTH_SHAPES: string[][] = [
+  ['Snowflake', 'CloudSnow', 'MountainSnow', 'Coffee', 'Star'], // January
+  ['Heart', 'HeartHandshake', 'Gift', 'Mail', 'Candy'], // February
+  ['Sprout', 'Leaf', 'Clover', 'Wind', 'CloudRain'], // March
+  ['Umbrella', 'CloudRain', 'Egg', 'Rabbit', 'Bird'], // April
+  ['Flower', 'Flower2', 'Bug', 'Cherry', 'Sprout'], // May
+  ['Sun', 'IceCreamCone', 'Glasses', 'Sunrise', 'Bike'], // June
+  ['Waves', 'Shell', 'Anchor', 'Fish', 'Sailboat'], // July
+  ['TreePalm', 'Citrus', 'Apple', 'Sun', 'Tent'], // August
+  ['Backpack', 'Pencil', 'BookOpen', 'GraduationCap', 'Leaf'], // September
+  ['Ghost', 'Moon', 'Candy', 'Wheat', 'Squirrel'], // October
+  ['Leaf', 'Coffee', 'Cookie', 'Wind', 'BookOpen'], // November
+  ['TreePine', 'Gift', 'Snowflake', 'Star', 'Bell'], // December
+];
+
+/** The festive set for the blank page, the intro and the yearly pages (they don't belong to a month). */
+export const SPECIAL_SHAPES = ['Sparkles', 'PartyPopper', 'Star', 'Sparkle', 'Cake'];
+
+export interface ShapeSpot {
+  name: string;
+  x: number; // mm from the left of the page
+  y: number; // mm from the top
+  size: number; // mm
+  rot: number; // degrees
+}
+
+/** Small seeded random generator: the same seed always gives the same page, so printing is repeatable. */
+function seeded(seed: number) {
+  let a = (seed + 1) * 2654435761;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * A frame of shapes, not a random scatter: big ones bleeding off the four corners, medium ones on the side
+ * edges, and two small accents in the middle. Positions only vary a little from page to page.
+ */
+export function scatter(names: string[], seed: number, pageW = 148, pageH = 210): ShapeSpot[] {
+  const rand = seeded(seed);
+  const start = Math.floor(rand() * names.length);
+  const spots: ShapeSpot[] = [];
+  const add = (size: number, x: number, y: number, tilt: number) =>
+    spots.push({ name: names[(start + spots.length) % names.length], x, y, size, rot: (rand() - 0.5) * tilt });
+
+  // Corners: only about a tenth to a quarter of each shape hangs off the page (the page clips it).
+  for (const [right, bottom] of [[false, false], [true, false], [false, true], [true, true]]) {
+    const size = 24 + rand() * 10;
+    const out = size * (0.08 + rand() * 0.15);
+    add(size, right ? pageW - size + out : -out, bottom ? pageH - size + out : -out, 40);
+  }
+  // Side edges: three medium shapes at different heights, alternating sides in a random order.
+  let right = rand() < 0.5;
+  for (const band of [0.28, 0.5, 0.72]) {
+    const size = 14 + rand() * 6;
+    const out = size * (0.12 + rand() * 0.15);
+    add(size, right ? pageW - size + out : -out, band * pageH - size / 2 + (rand() - 0.5) * 20, 50);
+    right = !right;
+  }
+  // Two small accents in the middle.
+  for (let k = 0; k < 2; k++) {
+    const size = 7 + rand() * 3;
+    add(size, 35 + rand() * 70, 70 + rand() * 70, 60);
+  }
+  return spots;
+}
+
+/** What to draw behind a page's content (nothing for the cover). */
+export function pageShapes(kind: PageKind, month: number, special: boolean, seed: number, strength: number): PageShapes | undefined {
+  if (kind === 'cover') return undefined;
+  const names = special || kind === 'blank' || kind === 'intro' ? SPECIAL_SHAPES : MONTH_SHAPES[month];
+  return { names, seed, strength };
+}

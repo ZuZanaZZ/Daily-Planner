@@ -93,7 +93,21 @@
   bottom: 0;
 }
 
+/* Background shapes sit behind the content. */
+.page__shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page__shape {
+  position: absolute;
+  color: var(--page-accent);
+}
+
 .page__content {
+  position: relative;
   display: grid;
   height: 100%;
 }

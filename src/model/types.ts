@@ -110,6 +110,13 @@ export interface PlannerPage {
 }
 
 /** Date information handed to every block while rendering a concrete page. */
+/** Background icons of a page: which ones, the seed that fixes their layout, and how visible they are (0-1). */
+export interface PageShapes {
+  names: string[];
+  seed: number;
+  strength: number;
+}
+
 export interface PageContext {
   kind: PageKind;
   year: number;
@@ -123,5 +130,6 @@ export interface PageContext {
   holiday?: string; // name of the public holiday, if there is one
   punchHoles?: PunchHoles; // binder hole pattern drawn on the page
   repeats?: string[]; // repeating tasks due on this date, daily pages only
+  shapes?: PageShapes; // pale icons drawn behind the content; unset = none
   pageNo?: number; // printed page number (the cover is 1); unset = no number on this page
 }

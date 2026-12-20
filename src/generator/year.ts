@@ -1,4 +1,5 @@
 import { daysInMonth } from './calendar';
+import { pageShapes } from '../model/shapes';
 import { DEFAULT_THEME, MONTH_THEMES, withFont } from '../model/themes';
 import { BLANK_PAGE } from '../model/defaultTemplates';
 import { holidaysFor } from '../model/holidays';
@@ -115,6 +116,12 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   }
 
   for (let i = 0; i < notesAt('end'); i++) push('notes', 11, { theme: withFont(DEFAULT_THEME, config.font) });
+
+  // Pale background icons. Pages without a month (yearly pages, intro, blank) get the festive set.
+  pages.forEach((p, i) => {
+    const special = p.ctx.theme.name === DEFAULT_THEME.name;
+    p.ctx.shapes = pageShapes(p.ctx.kind, p.ctx.month, special, i, 0.3);
+  });
 
   // Page numbers count from the cover (page 1), but are printed only from the year overview on (page 4).
   if (config.pageNumbers) {
