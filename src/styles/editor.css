@@ -562,10 +562,6 @@ body.drag-resize * {
   border-radius: var(--ui-radius);
 }
 
-.ed-field input[type='range'] {
-  accent-color: var(--ui-primary);
-}
-
 .ed-field small {
   color: var(--ui-faint);
 }
