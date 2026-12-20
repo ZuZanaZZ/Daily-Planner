@@ -40,6 +40,9 @@ export interface Theme {
   text: string;
   paper: string;
   font: string;
+  letterSpacing?: string; // per font tuning, see FONTS in themes.ts
+  sizeAdjust?: string;
+  textStroke?: string; // thickens thin fonts
 }
 
 export type PageKind = 'cover'| 'blank' | 'intro' | 'year' |'month-spread' | 'month-plan' | 'weekly' | 'daily' | 'notes';
@@ -83,6 +86,7 @@ export interface PlannerConfig {
   punchHoles: PunchHoles;
   repeats: RepeatItem[];
   autoNotes: boolean;
+  font: string;
 }
 
 /** Where extra notes pages go, and how many at each spot. */

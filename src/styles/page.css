@@ -10,6 +10,9 @@
   color: var(--page-text);
   font-family: var(--page-font);
   font-size: 3mm;
+  letter-spacing: var(--page-letter-spacing, normal);
+  font-size-adjust: var(--page-size-adjust, none);
+  -webkit-text-stroke: var(--page-text-stroke, 0);
 }
 
 /* Hollow circle showing where to punch for a binder. */
@@ -111,7 +114,6 @@
   color: var(--page-primary);
   font-weight: 700;
   font-size: 3.2mm;
-  letter-spacing: 0.2mm;
   text-transform: uppercase;
 }
 
@@ -207,6 +209,7 @@
 
 .blk-todo__text {
   margin-left: 2mm;
+  padding-right: 0.5mm; /* tight letter spacing would clip the last letter */
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

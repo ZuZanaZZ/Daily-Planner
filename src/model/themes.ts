@@ -33,6 +33,22 @@ export const DEFAULT_THEME: Theme = {
   line: '#e2d9f0',
 };
 
+/** Font presets for the pages (the files are in public/fonts, see the @font-face rules in global.css). */
+export const FONTS: { id: string; label: string; family: string; letterSpacing?: string; sizeAdjust?: string; textStroke?: string }[] = [
+  { id: 'nunito', label: 'Nunito', family: '"Nunito", "Segoe UI", system-ui, sans-serif', letterSpacing: '-0.04em' },
+  { id: 'chewy', label: 'Chewy', family: '"Chewy", "Segoe UI", system-ui, sans-serif', letterSpacing: '0.10em', sizeAdjust: '0.6' },
+  { id: 'emilys', label: 'Emilys Candy', family: '"Emilys Candy", "Segoe UI", system-ui, sans-serif' },
+  { id: 'roboto', label: 'Roboto', family: '"Roboto", "Segoe UI", system-ui, sans-serif' },
+  { id: 'playwrite', label: 'Playwrite ID', family: '"Playwrite ID", "Segoe UI", system-ui, sans-serif', letterSpacing: '0.15em', sizeAdjust: '0.31', textStroke: '0.12mm' },
+  { id: 'newrocker', label: 'New Rocker', family: '"New Rocker", "Segoe UI", system-ui, sans-serif', letterSpacing: '0.04em' },
+];
+
+/** The theme with the chosen font preset applied (unknown ids fall back to Nunito). */
+export function withFont(t: Theme, fontId: string): Theme {
+  const f = FONTS.find((f) => f.id === fontId) ?? FONTS[0];
+  return { ...t, font: f.family, letterSpacing: f.letterSpacing, sizeAdjust: f.sizeAdjust, textStroke: f.textStroke };
+}
+
 export function themeVars(t: Theme): CSSProperties {
   return {
     '--page-primary': t.primary,
@@ -42,5 +58,8 @@ export function themeVars(t: Theme): CSSProperties {
     '--page-text': t.text,
     '--page-paper': t.paper,
     '--page-font': t.font,
+    '--page-letter-spacing': t.letterSpacing ?? 'normal',
+    '--page-size-adjust': t.sizeAdjust ?? 'none',
+    '--page-text-stroke': t.textStroke ?? '0',
   } as CSSProperties;
 }

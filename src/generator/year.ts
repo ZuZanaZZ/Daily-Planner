@@ -1,5 +1,5 @@
 import { daysInMonth } from './calendar';
-import { DEFAULT_THEME, MONTH_THEMES } from '../model/themes';
+import { DEFAULT_THEME, MONTH_THEMES, withFont } from '../model/themes';
 import { BLANK_PAGE } from '../model/defaultTemplates';
 import { holidaysFor } from '../model/holidays';
 import { repeatsFor, repeatsForMonth, repeatsForWeek, repeatsForYear, todoSlots } from '../model/repeats';
@@ -32,7 +32,7 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   const push = (slot: TemplateSlot, month: number, extra: Partial<PageContext> = {}) => {
     const template = templates[slot];
     const kind = template.kind;
-    const theme = kind === 'cover' || kind === 'intro' || kind === 'year' ? DEFAULT_THEME : MONTH_THEMES[month];
+    const theme = withFont(kind === 'cover' || kind === 'intro' || kind === 'year' ? DEFAULT_THEME : MONTH_THEMES[month], config.font);
     pages.push({
       key: `${slot}-${month}-${extra.date?.getDate() ?? ''}-${pages.length}`,
       template,
@@ -67,14 +67,14 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   pages.push({
     key: 'blank-after-cover',
     template: BLANK_PAGE,
-    ctx: { ...base, kind: 'blank', month: 0, theme: DEFAULT_THEME },
+    ctx: { ...base, kind: 'blank', month: 0, theme: withFont(DEFAULT_THEME, config.font) },
   });
   push('intro', 0);
   // Year spread: cover 0, blank 1, intro 2, so this lands on pages 3-4 facing each other.
   push('year', 0);
   const yearItems = repeatsForYear(config.repeats);
   push('yearPlan', 0, { repeats: yearItems });
-  pushNotes('yearPlan', 0, yearItems, rowsOf('yearPlan'), { theme: DEFAULT_THEME });
+  pushNotes('yearPlan', 0, yearItems, rowsOf('yearPlan'), { theme: withFont(DEFAULT_THEME, config.font) });
 
   // Weekly tasks are the same every week. Without weekly pages there is no list to carry on.
   const weekItems = repeatsForWeek(config.repeats);
@@ -114,7 +114,7 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
     }
   }
 
-  for (let i = 0; i < notesAt('end'); i++) push('notes', 11, { theme: DEFAULT_THEME });
+  for (let i = 0; i < notesAt('end'); i++) push('notes', 11, { theme: withFont(DEFAULT_THEME, config.font) });
 
   return pages;
 }

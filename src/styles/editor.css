@@ -475,6 +475,7 @@ select:open::picker-icon {
   color: var(--ui-on-primary);
   font-family: var(--ui-font);
   font-size: 2.4mm;
+  letter-spacing: normal; /* the label sits inside the page but belongs to the editor UI */
   white-space: nowrap;
 }
 

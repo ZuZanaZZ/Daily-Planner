@@ -8,12 +8,14 @@ input,
 select,
 textarea {
   color: inherit;
+  letter-spacing: inherit; /* browsers reset it on form controls */
 }
 
 body {
   margin: 0;
   background: var(--ui-bg);
   font-family: var(--ui-font);
+  letter-spacing: -0.03em; /* fixed for the editor UI, independent of the page font */
   color: var(--ui-text);
 }
 

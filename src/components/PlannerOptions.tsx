@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { DEFAULT_TEMPLATES } from '../model/defaultTemplates';
 import { normalizeState, useStore } from '../state/store';
+import { FontFields } from './FontFields';
 import { HolidayFields } from './HolidayFields';
 import { RepeatFields } from './RepeatFields';
 import { SubSection } from './SubSection';
@@ -51,6 +52,9 @@ export function PlannerOptions() {
               e.target.value = '';
             }}
           />
+      </SubSection>
+      <SubSection title="Page font">
+        <FontFields />
       </SubSection>
       <SubSection title="Weekends and holidays">
         <HolidayFields />
