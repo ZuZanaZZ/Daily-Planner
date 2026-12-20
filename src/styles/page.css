@@ -219,6 +219,9 @@
   flex: 1;
   margin-left: var(--page-block-padding);
   margin-top: 1mm;
+  /* Reaches 1 mm into the block's bottom padding so the last ruled line isn't clipped
+     (a 4-row block has 11 mm of paper, two 6 mm lines need 12). */
+  margin-bottom: -1mm;
 }
 
 /* --- calendar --- */
