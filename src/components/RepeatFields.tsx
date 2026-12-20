@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FREQUENCIES, newRepeat, type RepeatFrequency, type RepeatItem } from '../model/repeats';
+import { FREQUENCIES, newRepeat, showsOnDaily, type RepeatFrequency, type RepeatItem } from '../model/repeats';
 import { useStore } from '../state/store';
 
 // Monday first, values are Date.getDay() numbers.
@@ -107,6 +107,16 @@ export function RepeatFields() {
                         </label>
                       )}
                     </div>
+                    {value !== 'daily' && (
+                      <label className="notes-fields__check">
+                        <input
+                          type="checkbox"
+                          checked={showsOnDaily(r)}
+                          onChange={(e) => update(r.id, { onDaily: e.target.checked })}
+                        />
+                        Show on the daily page
+                      </label>
+                    )}
                     <button onClick={() => save(repeats.filter((x) => x.id !== r.id))}>Remove</button>
                   </div>
                 </details>

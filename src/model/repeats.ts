@@ -10,6 +10,7 @@ export interface RepeatItem {
   weekday: number; // 0-6 (Sunday = 0), used by weekly
   day: number; // 1-31, used by monthly and yearly
   month: number; // 0-11, used by yearly
+  onDaily?: boolean; // weekly, monthly, yearly: also list it on the daily page (missing = yes)
 }
 
 export const FREQUENCIES: { value: RepeatFrequency; label: string }[] = [
@@ -27,6 +28,7 @@ export function newRepeat(frequency: RepeatFrequency): RepeatItem {
     weekday: 1,
     day: 1,
     month: 0,
+    onDaily: true,
   };
 }
 
@@ -77,7 +79,21 @@ export function todoSlots(blocks: PlacedBlock[]): { offsets: Map<string, number>
   return { offsets, capacity };
 }
 
-/** Texts of the items due on a date, in list order; empty texts are skipped. */
+/** Rarest first, so if something has to be left out it is an everyday habit, not a birthday. */
+const PRIORITY: Record<RepeatFrequency, number> = { yearly: 0, monthly: 1, weekly: 2, daily: 3 };
+
+/** Shown on the daily page? Daily tasks always, the others unless unticked (old saves have no flag). */
+export function showsOnDaily(item: RepeatItem): boolean {
+  return item.frequency === 'daily' || item.onDaily !== false;
+}
+
+/**
+ * Texts of the tasks for a daily page: yearly, monthly, weekly, then daily; in list order
+ * within each. Empty texts and tasks switched off for the daily page are skipped.
+ */
 export function repeatsFor(items: RepeatItem[], date: Date): string[] {
-  return items.filter((i) => i.text.trim() && isDue(i, date)).map((i) => i.text.trim());
+  return items
+    .filter((i) => i.text.trim() && showsOnDaily(i) && isDue(i, date))
+    .sort((a, b) => PRIORITY[a.frequency] - PRIORITY[b.frequency])
+    .map((i) => i.text.trim());
 }
