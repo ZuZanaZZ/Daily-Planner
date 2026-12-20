@@ -85,10 +85,11 @@ export interface PlannerConfig {
 }
 
 /** Where extra notes pages go, and how many at each spot. */
-export type NotesPlacement = 'day' | 'week' | 'month' | 'end';
+export type NotesPlacement = 'yearPlan' | 'month' | 'day' | 'week' | 'end';
 export type NotesSettings = Record<NotesPlacement, { enabled: boolean; count: number }>;
 
 export const DEFAULT_NOTES: NotesSettings = {
+  yearPlan: { enabled: false, count: 1 },
   day: { enabled: false, count: 1 },
   week: { enabled: false, count: 1 },
   month: { enabled: false, count: 2 },

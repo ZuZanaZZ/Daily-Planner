@@ -38,6 +38,11 @@ export function RepeatFields() {
 
   return (
     <>
+      <p className="ed-hint">Shown first in the to-do blocks on the days they fall on.</p>
+      <p className="ed-hint">
+        Many tasks? Turn on notes pages "Daily" (Page templates section). Tasks that don't fit carry on in their to-do
+        blocks.
+      </p>
       {FREQUENCIES.map(({ value, label }) => {
         const items = repeats.filter((r) => r.frequency === value);
         return (
@@ -126,11 +131,6 @@ export function RepeatFields() {
           </details>
         );
       })}
-      <p className="ed-hint">Shown first in the daily to-do block on the days they fall on.</p>
-      <p className="ed-hint">
-        Many tasks? Turn on notes pages "After every day" (Page templates section). Tasks that don't fit carry on in their to-do
-        blocks.
-      </p>
     </>
   );
 }

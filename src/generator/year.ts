@@ -52,6 +52,7 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   // Year spread: cover 0, blank 1, intro 2, so this lands on pages 3-4 facing each other.
   push('year', 0);
   push('yearPlan', 0, { repeats: repeatsForYear(config.repeats) });
+  for (let i = 0; i < notesAt('yearPlan'); i++) push('notes', 0, { theme: DEFAULT_THEME });
 
   // Holiday names by "month-day", only looked up when holiday colouring is on.
   const holidays = config.holidayColour ? holidaysFor(config.holidayCountry, config.year) : new Map<string, string>();
@@ -62,6 +63,7 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
     if (config.sides === 'double' && pages.length % 2 === 0) push('notes', m === 0 ? 0 : m - 1);
     push('monthCalendar', m);
     push('monthPlan', m, { repeats: repeatsForMonth(config.repeats, m) });
+    for (let i = 0; i < notesAt('month'); i++) push('notes', m);
 
     const days = daysInMonth(config.year, m);
     for (let d = 1; d <= days; d++) {
@@ -90,8 +92,6 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
         for (let i = 0; i < notesAt('week'); i++) push('notes', m);
       }
     }
-
-    for (let i = 0; i < notesAt('month'); i++) push('notes', m);
   }
 
   for (let i = 0; i < notesAt('end'); i++) push('notes', 11, { theme: DEFAULT_THEME });

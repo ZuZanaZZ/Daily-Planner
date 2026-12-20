@@ -2,10 +2,11 @@ import type { NotesPlacement } from '../model/types';
 import { useStore } from '../state/store';
 
 const OPTIONS: { key: NotesPlacement; label: string }[] = [
-  { key: 'day', label: 'After every day' },
-  { key: 'week', label: 'After every week' },
-  { key: 'month', label: 'After every month' },
-  { key: 'end', label: 'At the end of the planner' },
+  { key: 'day', label: 'Daily' },
+  { key: 'week', label: 'Weekly' },
+  { key: 'month', label: 'Monthly' },
+  { key: 'yearPlan', label: 'Yearly' },
+  { key: 'end', label: 'At the end' },
 ];
 
 const MAX = 50;

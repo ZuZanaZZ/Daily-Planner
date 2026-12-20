@@ -133,6 +133,11 @@
   margin-bottom: 8px;
 }
 
+/* A hint straight under the title sits close to it. */
+.ed-sub > summary + .ed-hint {
+  margin-top: 0;
+}
+
 /* Plain titles have no box, so their ring sits outside, like the section titles. */
 .ed-sub > summary:focus-visible {
   outline-offset: 2px;

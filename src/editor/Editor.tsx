@@ -141,8 +141,8 @@ export function Editor() {
           <div className="ed-page-options">
             {slot === 'notes' && (
               <>
+                <p className="ed-hint">Notes pages to add after each page template.</p>
                 <NotesFields />
-                <p className="ed-hint">Number of notes in each spot.</p>
               </>
             )}
             {slot === 'weekly' && (

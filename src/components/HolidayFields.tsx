@@ -8,6 +8,7 @@ export function HolidayFields() {
 
   return (
     <>
+      <p className="ed-hint">Highlights the date header on those days.</p>
       <div className="notes-fields">
         <div className={`notes-fields__row${weekendColour ? '' : ' is-off'}`}>
           <label className="notes-fields__check">
@@ -51,8 +52,6 @@ export function HolidayFields() {
           </label>
         </div>
       )}
-
-      <p className="ed-hint">Highlights the date header on those days.</p>
     </>
   );
 }
