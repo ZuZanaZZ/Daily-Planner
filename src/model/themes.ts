@@ -55,7 +55,7 @@ export function themeVars(t: Theme): CSSProperties {
     '--page-accent': t.accent,
     '--page-soft': t.soft,
     '--page-line': t.line,
-    '--page-text': t.text,
+    '--page-text': t.primary,
     '--page-paper': t.paper,
     '--page-font': t.font,
     '--page-letter-spacing': t.letterSpacing ?? 'normal',
