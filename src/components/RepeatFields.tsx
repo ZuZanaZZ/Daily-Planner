@@ -1,6 +1,14 @@
 import { useState } from 'react';
+import { LuTriangleAlert } from 'react-icons/lu';
+import type { LoadSource } from '../generator/repeatLoad';
 import { FREQUENCIES, newRepeat, showsOnDaily, type RepeatFrequency, type RepeatItem } from '../model/repeats';
 import { useStore } from '../state/store';
+import { useRepeatLoad } from './useRepeatLoad';
+
+/** Which page a frequency's warnings are about. */
+const LOAD_SOURCE: Record<RepeatFrequency, LoadSource> = { daily: 'day', weekly: 'week', monthly: 'month', yearly: 'year' };
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? ' is' : 's are'}`;
 
 // Monday first, values are Date.getDay() numbers.
 const WEEKDAYS = [
@@ -24,6 +32,7 @@ const MONTHS = Array.from({ length: 12 }, (_, m) =>
 export function RepeatFields() {
   const { state, dispatch } = useStore();
   const { repeats } = state.settings;
+  const { loads, nowhere } = useRepeatLoad();
   // The task just added opens by itself (and so does its group); all others start closed.
   const [justAdded, setJustAdded] = useState<string | null>(null);
 
@@ -39,12 +48,15 @@ export function RepeatFields() {
   return (
     <>
       <p className="ed-hint">Shown first in the to-do blocks on the days they fall on.</p>
-      <p className="ed-hint">
-        Many tasks? Turn on notes pages "Daily" (Page templates section). Tasks that don't fit carry on in their to-do
-        blocks.
-      </p>
       {FREQUENCIES.map(({ value, label }) => {
         const items = repeats.filter((r) => r.frequency === value);
+        // Warnings for the page this frequency lists on (daily tasks: the daily page, and so on).
+        const warnings = [
+          loads[LOAD_SOURCE[value]]?.warning,
+          value === 'weekly' && nowhere.length > 0
+            ? `${plural(nowhere.length, 'weekly task')} hidden from the daily page, and weekly pages are off, so they print nowhere. Tick "Include weekly pages" (Page templates > Weekly) or show them on the daily page.`
+            : null,
+        ].filter((w): w is string => Boolean(w));
         return (
           <details key={value} className="ed-fold" open={items.some((r) => r.id === justAdded)}>
             <summary>
@@ -52,8 +64,14 @@ export function RepeatFields() {
                 {label}
                 <span className="ed-fold__count">{items.length || ''}</span>
               </span>
+              {warnings.length > 0 && <LuTriangleAlert className="ed-fold__warn" size={14} aria-label="Warning" />}
             </summary>
             <div className="ed-fold__body">
+              {warnings.map((w) => (
+                <p key={w} className="ed-warn">
+                  {w}
+                </p>
+              ))}
               {items.map((r) => (
                 <details key={r.id} className="ed-fold" open={r.id === justAdded}>
                   <summary>

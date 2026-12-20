@@ -1,5 +1,7 @@
+import { Fragment } from 'react';
 import type { NotesPlacement } from '../model/types';
 import { useStore } from '../state/store';
+import { useRepeatLoad } from './useRepeatLoad';
 
 const OPTIONS: { key: NotesPlacement; label: string }[] = [
   { key: 'day', label: 'Daily' },
@@ -19,10 +21,15 @@ export function NotesFields() {
   const update = (key: NotesPlacement, patch: Partial<{ enabled: boolean; count: number }>) =>
     dispatch({ type: 'setSettings', settings: { notes: { ...notes, [key]: { ...notes[key], ...patch } } } });
 
+  const { loads } = useRepeatLoad();
+  // The warning for a spot comes from the page whose tasks it continues.
+  const warningFor = (key: NotesPlacement) => Object.values(loads).find((l) => l?.spot === key)?.notesWarning;
+
   return (
     <div className="notes-fields">
       {OPTIONS.map(({ key, label }) => (
-        <div key={key} className={`notes-fields__row${notes[key].enabled ? '' : ' is-off'}`}>
+        <Fragment key={key}>
+        <div className={`notes-fields__row${notes[key].enabled ? '' : ' is-off'}`}>
           <label className="notes-fields__check">
             <input
               type="checkbox"
@@ -44,6 +51,8 @@ export function NotesFields() {
             }
           />
         </div>
+        {warningFor(key) && <p className="ed-warn">{warningFor(key)}</p>}
+        </Fragment>
       ))}
     </div>
   );

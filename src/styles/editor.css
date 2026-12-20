@@ -169,6 +169,20 @@
   gap: 6px;
 }
 
+/* Warning text (tasks that don't fit) and the small triangle on a fold's title. */
+.ed-warn {
+  margin: 0;
+  font-size: var(--ui-text-sm);
+  line-height: 1.45;
+  color: var(--ui-danger);
+}
+
+.ed-fold__warn {
+  flex: none;
+  margin-right: 6px;
+  color: var(--ui-danger);
+}
+
 .ed-fold__count {
   color: var(--ui-faint);
   margin-left: 6px;
