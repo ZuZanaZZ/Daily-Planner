@@ -40,6 +40,20 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
     });
   };
 
+  /**
+   * Notes pages of a spot. Their to-do blocks carry on the tasks that didn't fit the page before:
+   * `items` is that page's task list, `pageRows` how many of them its own to-do blocks took.
+   */
+  const notesCapacity = todoSlots(templates.notes.blocks).capacity;
+  const pushNotes = (spot: NotesPlacement, month: number, items: string[], pageRows: number, extra: Partial<PageContext> = {}) => {
+    let used = pageRows;
+    for (let i = 0; i < notesAt(spot); i++) {
+      push('notes', month, { ...extra, repeats: items.slice(used, used + notesCapacity) });
+      used += notesCapacity;
+    }
+  };
+  const rowsOf = (slot: TemplateSlot) => todoSlots(templates[slot].blocks).capacity;
+
   push('cover', 0);
   // Blank back of the cover, so marker ink doesn't show through on the cover.
   // Not a template slot (nothing to edit), so it's added directly instead of via push().
@@ -51,8 +65,12 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   push('intro', 0);
   // Year spread: cover 0, blank 1, intro 2, so this lands on pages 3-4 facing each other.
   push('year', 0);
-  push('yearPlan', 0, { repeats: repeatsForYear(config.repeats) });
-  for (let i = 0; i < notesAt('yearPlan'); i++) push('notes', 0, { theme: DEFAULT_THEME });
+  const yearItems = repeatsForYear(config.repeats);
+  push('yearPlan', 0, { repeats: yearItems });
+  pushNotes('yearPlan', 0, yearItems, rowsOf('yearPlan'), { theme: DEFAULT_THEME });
+
+  // Weekly tasks are the same every week. Without weekly pages there is no list to carry on.
+  const weekItems = repeatsForWeek(config.repeats);
 
   // Holiday names by "month-day", only looked up when holiday colouring is on.
   const holidays = config.holidayColour ? holidaysFor(config.holidayCountry, config.year) : new Map<string, string>();
@@ -62,8 +80,9 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
     // face each other. Single-sided pages never face each other, so no filler.
     if (config.sides === 'double' && pages.length % 2 === 0) push('notes', m === 0 ? 0 : m - 1);
     push('monthCalendar', m);
-    push('monthPlan', m, { repeats: repeatsForMonth(config.repeats, m) });
-    for (let i = 0; i < notesAt('month'); i++) push('notes', m);
+    const monthItems = repeatsForMonth(config.repeats, m);
+    push('monthPlan', m, { repeats: monthItems });
+    pushNotes('month', m, monthItems, rowsOf('monthPlan'));
 
     const days = daysInMonth(config.year, m);
     for (let d = 1; d <= days; d++) {
@@ -76,20 +95,14 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
         holiday: holidays.get(`${m}-${d}`),
         repeats: due,
       });
-      // Tasks that don't fit the daily to-do carry on in the to-do blocks of the notes pages after it.
-      let used = todoSlots(templates.daily.blocks).capacity;
-      const notesCapacity = todoSlots(templates.notes.blocks).capacity;
-      for (let i = 0; i < notesAt('day'); i++) {
-        push('notes', m, { repeats: due.slice(used, used + notesCapacity) });
-        used += notesCapacity;
-      }
+      pushNotes('day', m, due, rowsOf('daily'));
 
       // A week ends on its last weekday; the final days of the year close the last week.
       const endOfWeek = date.getDay() === lastDayOfWeek || (m === 11 && d === days);
       if (endOfWeek) {
         weekNo++;
-        if (config.weekly) push('weekly', m, { date, week: weekNo, repeats: repeatsForWeek(config.repeats) });
-        for (let i = 0; i < notesAt('week'); i++) push('notes', m);
+        if (config.weekly) push('weekly', m, { date, week: weekNo, repeats: weekItems });
+        pushNotes('week', m, config.weekly ? weekItems : [], rowsOf('weekly'));
       }
     }
   }
