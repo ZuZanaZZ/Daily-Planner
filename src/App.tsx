@@ -24,11 +24,14 @@ export function App() {
     [year, weekStart, weekly, notes, sides, weekendColour, holidayColour, holidayCountry, punchHoles, repeats, autoNotes, state.templates],
   );
 
-  // Render the full year first, then open the print dialog.
+  // Render the full year first, then open the print dialog (once the page fonts have loaded,
+  // otherwise the print could use the fallback font).
   useEffect(() => {
     if (!printing) return;
-    window.print();
-    setPrinting(false);
+    document.fonts.ready.then(() => {
+      window.print();
+      setPrinting(false);
+    });
   }, [printing]);
 
   const showYear = view === 'year' || printing;
