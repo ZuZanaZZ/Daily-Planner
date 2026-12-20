@@ -10,7 +10,7 @@ interface Props {
 /** "Settings" dropdown in the top bar, grouped into Planner / Printing / Design file. */
 export function SettingsMenu({ pageCount }: Props) {
   const { state, dispatch } = useStore();
-  const { layout, flip, sides } = state.settings;
+  const { layout, flip, sides, pageNumbers } = state.settings;
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
@@ -81,6 +81,16 @@ export function SettingsMenu({ pageCount }: Props) {
                   </select>
                 </label>
               )}
+            </div>
+            <div className="menu__group">
+              <label className="notes-fields__check">
+                <input
+                  type="checkbox"
+                  checked={pageNumbers}
+                  onChange={(e) => dispatch({ type: 'setSettings', settings: { pageNumbers: e.target.checked } })}
+                />
+                Page numbers
+              </label>
             </div>
             <div className="menu__group">
               <PunchFields />

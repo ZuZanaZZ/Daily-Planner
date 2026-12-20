@@ -116,6 +116,13 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
 
   for (let i = 0; i < notesAt('end'); i++) push('notes', 11, { theme: withFont(DEFAULT_THEME, config.font) });
 
+  // Page numbers count from the cover (page 1), but are printed only from the year overview on (page 4).
+  if (config.pageNumbers) {
+    pages.forEach((p, i) => {
+      if (i >= 3) p.ctx.pageNo = i + 1;
+    });
+  }
+
   return pages;
 }
 

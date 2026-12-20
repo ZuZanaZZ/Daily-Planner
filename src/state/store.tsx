@@ -18,6 +18,7 @@ export interface Settings {
   holidayCountry: Country;
   punchHoles: PunchHoles;
   repeats: RepeatItem[]; // tasks that repeat, shown in the to-do blocks
+  pageNumbers: boolean; // print the page number at the bottom outer corner (off by default)
   font: string; // id of the page font preset (see FONTS in themes.ts)
   autoNotes: boolean; // add notes pages where repeating tasks don't fit (off by default)
 }
@@ -160,9 +161,10 @@ function initialState(): State {
       weekendColour: true,
       holidayColour: false,
       holidayCountry: 'dk',
-      punchHoles: 'none',
+      punchHoles: '2',
       repeats: [],
       font: 'nunito',
+      pageNumbers: false,
       autoNotes: false,
     },
   };

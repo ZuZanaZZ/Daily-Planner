@@ -87,6 +87,7 @@ export interface PlannerConfig {
   repeats: RepeatItem[];
   autoNotes: boolean;
   font: string;
+  pageNumbers: boolean;
 }
 
 /** Where extra notes pages go, and how many at each spot. */
@@ -122,4 +123,5 @@ export interface PageContext {
   holiday?: string; // name of the public holiday, if there is one
   punchHoles?: PunchHoles; // binder hole pattern drawn on the page
   repeats?: string[]; // repeating tasks due on this date, daily pages only
+  pageNo?: number; // printed page number (the cover is 1); unset = no number on this page
 }

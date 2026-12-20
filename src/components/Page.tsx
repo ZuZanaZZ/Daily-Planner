@@ -88,6 +88,11 @@ export const Page = memo(function Page({ template, ctx, margins, side, children,
         })}
         {children}
       </div>
+      {ctx.pageNo !== undefined && (
+        <div className="page__number" style={{ [side === 'right' ? 'right' : 'left']: `${fitted.outer}mm` }}>
+          {ctx.pageNo}
+        </div>
+      )}
       {punch &&
         holeCentres(punch.gaps, PAGE.height).map((y) => (
           <div
