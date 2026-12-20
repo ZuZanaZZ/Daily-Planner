@@ -105,7 +105,7 @@ export function Editor() {
           </SubSection>
           <PlannerOptions />
         </Section>
-        <Section title="Pages">
+        <Section title="Page templates">
         <div className="ed-pages">
           {PAGE_SECTIONS.map(({ section }) => (
             <Fragment key={section}>
