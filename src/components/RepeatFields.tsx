@@ -31,7 +31,7 @@ const MONTHS = Array.from({ length: 12 }, (_, m) =>
  */
 export function RepeatFields() {
   const { state, dispatch } = useStore();
-  const { repeats } = state.settings;
+  const { repeats, autoNotes } = state.settings;
   const { loads, nowhere } = useRepeatLoad();
   // The task just added opens by itself (and so does its group); all others start closed.
   const [justAdded, setJustAdded] = useState<string | null>(null);
@@ -48,6 +48,21 @@ export function RepeatFields() {
   return (
     <>
       <p className="ed-hint">Shown first in the to-do blocks on the days they fall on.</p>
+      <div className="notes-fields">
+        <div className="notes-fields__row">
+          <label className="notes-fields__check">
+            <input
+              type="checkbox"
+              checked={autoNotes}
+              onChange={(e) => dispatch({ type: 'setSettings', settings: { autoNotes: e.target.checked } })}
+            />
+            Add notes pages automatically
+          </label>
+        </div>
+      </div>
+      <p className="ed-hint">
+        Adds notes pages only where tasks don't fit, after the notes pages you set under Page templates &gt; Notes.
+      </p>
       {FREQUENCIES.map(({ value, label }) => {
         const items = repeats.filter((r) => r.frequency === value);
         // Warnings for the page this frequency lists on (daily tasks: the daily page, and so on).
@@ -72,6 +87,7 @@ export function RepeatFields() {
                   {w}
                 </p>
               ))}
+              {loads[LOAD_SOURCE[value]]?.info && <p className="ed-hint">{loads[LOAD_SOURCE[value]]?.info}</p>}
               {items.map((r) => (
                 <details key={r.id} className="ed-fold" open={r.id === justAdded}>
                   <summary>

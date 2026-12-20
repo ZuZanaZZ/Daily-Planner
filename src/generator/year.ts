@@ -47,7 +47,14 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   const notesCapacity = todoSlots(templates.notes.blocks).capacity;
   const pushNotes = (spot: NotesPlacement, month: number, items: string[], pageRows: number, extra: Partial<PageContext> = {}) => {
     let used = pageRows;
-    for (let i = 0; i < notesAt(spot); i++) {
+    // Opt-in: when the pages the owner set aren't enough, add the missing ones (never fewer than set).
+    // Needs a to-do block on the page and on the notes page, otherwise there is nothing to carry on.
+    const missing =
+      config.autoNotes && pageRows > 0 && notesCapacity > 0
+        ? Math.ceil(Math.max(0, items.length - pageRows) / notesCapacity)
+        : 0;
+    const pages = Math.min(100, Math.max(notesAt(spot), missing));
+    for (let i = 0; i < pages; i++) {
       push('notes', month, { ...extra, repeats: items.slice(used, used + notesCapacity) });
       used += notesCapacity;
     }

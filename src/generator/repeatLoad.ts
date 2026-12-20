@@ -12,22 +12,24 @@ import type { NotesSettings, TemplateSet, TemplateSlot } from '../model/types';
 /** The pages that list repeating tasks, and the notes spot that continues them. */
 export type LoadSource = 'day' | 'week' | 'month' | 'year';
 
-const SOURCES: Record<LoadSource, { slot: TemplateSlot; spot: keyof NotesSettings; page: string; spotLabel: string }> = {
-  day: { slot: 'daily', spot: 'day', page: 'Daily', spotLabel: 'Daily' },
-  week: { slot: 'weekly', spot: 'week', page: 'Weekly', spotLabel: 'Weekly' },
-  month: { slot: 'monthPlan', spot: 'month', page: 'Monthly right', spotLabel: 'Monthly' },
-  year: { slot: 'yearPlan', spot: 'yearPlan', page: 'Yearly right', spotLabel: 'Yearly' },
+const SOURCES: Record<
+  LoadSource,
+  { slot: TemplateSlot; spot: keyof NotesSettings; page: string; spotLabel: string; noun: string }
+> = {
+  day: { slot: 'daily', spot: 'day', page: 'Daily', spotLabel: 'Daily', noun: 'day' },
+  week: { slot: 'weekly', spot: 'week', page: 'Weekly', spotLabel: 'Weekly', noun: 'week' },
+  month: { slot: 'monthPlan', spot: 'month', page: 'Monthly right', spotLabel: 'Monthly', noun: 'month' },
+  year: { slot: 'yearPlan', spot: 'yearPlan', page: 'Yearly right', spotLabel: 'Yearly', noun: 'year' },
 };
 
 export interface Load {
-  needed: number; // tasks on the busiest page
-  busiest: string; // which one: "1 Jan", "March", "any week", "the year"
-  page: string; // name of the page template
-  spot: keyof NotesSettings; // the notes spot that continues it
+  spot: keyof NotesSettings; // the notes spot that continues the page
   /** Warning for Repeating tasks, or null when everything fits. */
   warning: string | null;
   /** Warning for the Notes list (not enough notes pages), or null. */
   notesWarning: string | null;
+  /** Automatic notes pages: what gets added, or null when nothing is added. */
+  info: string | null;
 }
 
 export interface LoadInput {
@@ -35,88 +37,119 @@ export interface LoadInput {
   repeats: RepeatItem[];
   notes: NotesSettings;
   weekly: boolean;
+  autoNotes: boolean;
+}
+
+/** One page (or the same page repeated `count` times) with its number of tasks. */
+interface PageNeed {
+  label: string;
+  needed: number;
+  count: number;
 }
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-/** Compares the tasks on the busiest page with the room the templates and notes pages give them. */
-function check(source: LoadSource, needed: number, busiest: string, input: LoadInput, templates: TemplateSet): Load | null {
-  if (needed === 0) return null;
-  const { slot, spot, page, spotLabel } = SOURCES[source];
+/** Compares the tasks of the busiest page with the room the templates and notes pages give them. */
+function check(source: LoadSource, pages: PageNeed[], input: LoadInput, templates: TemplateSet): Load | null {
+  const busiest = pages.reduce<PageNeed | null>((a, p) => (p.needed > (a?.needed ?? 0) ? p : a), null);
+  if (!busiest) return null;
+  const { slot, spot, page, spotLabel, noun } = SOURCES[source];
   const template = templates[slot];
   const pageRows = todoSlots(template.blocks).capacity;
   const notesRows = todoSlots(templates.notes.blocks).capacity;
   const manual = input.notes[spot];
-  const pages = manual.enabled ? manual.count : 0;
-  const base = { needed, busiest, page, spot };
+  const manualPages = manual.enabled ? manual.count : 0;
+  const none = { spot, warning: null, notesWarning: null, info: null };
 
   if (!template.blocks.some((b) => b.type === 'todo')) {
     return {
-      ...base,
+      ...none,
       warning: `The ${page} page has no to-do block, so tasks can't appear on it. Add one under Page templates > ${page}.`,
-      notesWarning: null,
     };
   }
-  if (needed <= pageRows) return { ...base, warning: null, notesWarning: null };
+  if (busiest.needed <= pageRows) return { ...none };
 
-  const intro = `${busiest}: ${plural(needed, 'task')}, the ${page} page fits ${pageRows}.`;
+  const intro = `${busiest.label}: ${plural(busiest.needed, 'task')}, the ${page} page fits ${pageRows}.`;
   if (notesRows === 0) {
     return {
-      ...base,
+      ...none,
       warning: `${intro} The Notes page has no to-do block to carry on in. Add one under Page templates > Notes, or remove tasks.`,
-      notesWarning: null,
     };
   }
-  const pagesNeeded = Math.ceil((needed - pageRows) / notesRows);
-  if (pages >= pagesNeeded) return { ...base, warning: null, notesWarning: null };
+
+  const pagesNeeded = (needed: number) => Math.ceil(Math.max(0, needed - pageRows) / notesRows);
+
+  if (input.autoNotes) {
+    // Only what the owner's own notes pages don't already cover is added.
+    let added = 0;
+    let places = 0;
+    for (const p of pages) {
+      const extra = Math.max(0, pagesNeeded(p.needed) - manualPages);
+      if (extra > 0) {
+        added += extra * p.count;
+        places += p.count;
+      }
+    }
+    if (added === 0) return { ...none };
+    const where = places === 1 && source !== 'week' ? `after ${busiest.label}` : `after ${plural(places, noun)}`;
+    return { ...none, info: `Adds ${plural(added, 'notes page')} automatically, ${where}.` };
+  }
+
+  const needPages = pagesNeeded(busiest.needed);
+  if (manualPages >= needPages) return { ...none };
 
   const fix =
-    pages === 0
+    manualPages === 0
       ? `Turn on notes pages "${spotLabel}" (Page templates > Notes), or remove tasks.`
-      : `Raise notes pages "${spotLabel}" to ${pagesNeeded} (Page templates > Notes), or remove tasks.`;
+      : `Raise notes pages "${spotLabel}" to ${needPages} (Page templates > Notes), or remove tasks.`;
   return {
-    ...base,
+    ...none,
     warning: `${intro} ${fix}`,
-    notesWarning: `${busiest}: ${plural(needed, 'task')} need ${plural(pagesNeeded, 'notes page')}.`,
+    notesWarning: `${busiest.label}: ${plural(busiest.needed, 'task')} need ${plural(needPages, 'notes page')}.`,
   };
 }
 
-/** One entry per source page that has tasks; missing means nothing to warn about. */
+/** One entry per source page that has tasks; missing means nothing to say about it. */
 export function repeatLoad(input: LoadInput, templates: TemplateSet): Partial<Record<LoadSource, Load>> {
   const { year, repeats } = input;
   const result: Partial<Record<LoadSource, Load>> = {};
 
-  // Daily pages: the busiest day of the year.
-  let dayMax = 0;
-  let dayLabel = '';
+  // Daily pages: every day of the year (the busiest one is used for the warning).
+  const days: PageNeed[] = [];
+  let weeks = 0;
   for (let m = 0; m < 12; m++) {
-    for (let d = 1; d <= daysInMonth(year, m); d++) {
+    const last = daysInMonth(year, m);
+    for (let d = 1; d <= last; d++) {
       const date = new Date(year, m, d);
-      const n = repeatsFor(repeats, date).length;
-      if (n > dayMax) {
-        dayMax = n;
-        dayLabel = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      const needed = repeatsFor(repeats, date).length;
+      if (needed > 0) {
+        days.push({ label: date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), needed, count: 1 });
       }
+      // Weeks end on Sunday (they always start on Monday); the last days of the year close the last week.
+      if (date.getDay() === 0 || (m === 11 && d === last)) weeks++;
     }
   }
-  result.day = check('day', dayMax, dayLabel, input, templates) ?? undefined;
+  result.day = check('day', days, input, templates) ?? undefined;
 
-  // Weekly pages: every week has the same tasks. Only exist when weekly pages are on.
-  if (input.weekly) result.week = check('week', repeatsForWeek(repeats).length, 'Every week', input, templates) ?? undefined;
+  // Weekly pages: every week has the same tasks. They only exist when weekly pages are on.
+  const weekNeeded = repeatsForWeek(repeats).length;
+  if (input.weekly && weekNeeded > 0) {
+    result.week = check('week', [{ label: 'Every week', needed: weekNeeded, count: weeks }], input, templates) ?? undefined;
+  }
 
-  // Monthly pages: the busiest month.
-  let monthMax = 0;
-  let monthLabel = '';
+  const months: PageNeed[] = [];
   for (let m = 0; m < 12; m++) {
-    const n = repeatsForMonth(repeats, m).length;
-    if (n > monthMax) {
-      monthMax = n;
-      monthLabel = new Date(year, m, 1).toLocaleString('en-GB', { month: 'long' });
+    const needed = repeatsForMonth(repeats, m).length;
+    if (needed > 0) {
+      months.push({ label: new Date(year, m, 1).toLocaleString('en-GB', { month: 'long' }), needed, count: 1 });
     }
   }
-  result.month = check('month', monthMax, monthLabel, input, templates) ?? undefined;
+  result.month = check('month', months, input, templates) ?? undefined;
 
-  result.year = check('year', repeatsForYear(repeats).length, 'The year', input, templates) ?? undefined;
+  const yearNeeded = repeatsForYear(repeats).length;
+  if (yearNeeded > 0) {
+    result.year = check('year', [{ label: 'The year', needed: yearNeeded, count: 1 }], input, templates) ?? undefined;
+  }
   return result;
 }
 

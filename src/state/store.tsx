@@ -17,7 +17,8 @@ export interface Settings {
   holidayColour: true | false;
   holidayCountry: Country;
   punchHoles: PunchHoles;
-  repeats: RepeatItem[]; // tasks that repeat, shown in the daily to-do
+  repeats: RepeatItem[]; // tasks that repeat, shown in the to-do blocks
+  autoNotes: boolean; // add notes pages where repeating tasks don't fit (off by default)
 }
 
 export interface State {
@@ -160,6 +161,7 @@ function initialState(): State {
       holidayCountry: 'dk',
       punchHoles: 'none',
       repeats: [],
+      autoNotes: false,
     },
   };
   let state = fallback;

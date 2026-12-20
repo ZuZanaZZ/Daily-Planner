@@ -82,6 +82,7 @@ export interface PlannerConfig {
   holidayCountry: Country;
   punchHoles: PunchHoles;
   repeats: RepeatItem[];
+  autoNotes: boolean;
 }
 
 /** Where extra notes pages go, and how many at each spot. */
