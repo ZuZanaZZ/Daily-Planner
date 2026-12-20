@@ -1,5 +1,17 @@
 import type { PageKind, PageShapes } from './types';
 
+/** Off, several icons that fit the month, or just the first icon of the month. */
+export type ShapeMode = 'off' | 'mixed' | 'single';
+
+export const SHAPE_MODES: { value: ShapeMode; label: string }[] = [
+  { value: 'off', label: 'Off' },
+  { value: 'mixed', label: 'Mixed per month' },
+  { value: 'single', label: 'One shape per month' },
+];
+
+/** How visible the shapes are, in percent (the slider's range). */
+export const SHAPE_STRENGTH = { min: 10, max: 60, step: 5, default: 30 };
+
 /** Lucide icon names (react-icons/lu, without the "Lu" prefix) that belong to each month. January = index 0. */
 export const MONTH_SHAPES: string[][] = [
   ['Snowflake', 'CloudSnow', 'MountainSnow', 'Coffee', 'Star'], // January
@@ -72,8 +84,17 @@ export function scatter(names: string[], seed: number, pageW = 148, pageH = 210)
 }
 
 /** What to draw behind a page's content (nothing for the cover). */
-export function pageShapes(kind: PageKind, month: number, special: boolean, seed: number, strength: number): PageShapes | undefined {
-  if (kind === 'cover') return undefined;
-  const names = special || kind === 'blank' || kind === 'intro' ? SPECIAL_SHAPES : MONTH_SHAPES[month];
-  return { names, seed, strength };
+export function pageShapes(
+  kind: PageKind,
+  month: number,
+  special: boolean,
+  seed: number,
+  mode: ShapeMode,
+  strength: number,
+): PageShapes | undefined {
+  if (kind === 'cover' || mode === 'off') return undefined;
+  const set = special || kind === 'blank' || kind === 'intro' ? SPECIAL_SHAPES : MONTH_SHAPES[month];
+  // Old saves held a word (subtle/medium/strong) instead of a number: fall back to the default.
+  const percent = Number.isFinite(Number(strength)) ? Number(strength) : SHAPE_STRENGTH.default;
+  return { names: mode === 'single' ? [set[0]] : set, seed, strength: percent / 100 };
 }

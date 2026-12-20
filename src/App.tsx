@@ -11,17 +11,17 @@ const params = new URLSearchParams(window.location.search);
 
 export function App() {
   const { state } = useStore();
-  const { year, weekStart, weekly, layout, flip, notes, sides, weekendColour, holidayColour, holidayCountry, punchHoles, repeats, autoNotes, font, pageNumbers } = state.settings;
+  const { year, weekStart, weekly, layout, flip, notes, sides, weekendColour, holidayColour, holidayCountry, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength } = state.settings;
   const [view, setView] = useState<'editor' | 'year'>(params.get('view') === 'year' ? 'year' : 'editor');
   const [printing, setPrinting] = useState(false);
 
   const pages = useMemo(
     () =>
       buildYear(
-        { year, weekStart, weekly, locale: LOCALE, margins: DEFAULT_MARGINS, notes, sides, weekendColour, holidayColour, holidayCountry, punchHoles, repeats, autoNotes, font, pageNumbers },
+        { year, weekStart, weekly, locale: LOCALE, margins: DEFAULT_MARGINS, notes, sides, weekendColour, holidayColour, holidayCountry, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength },
         state.templates,
       ),
-    [year, weekStart, weekly, notes, sides, weekendColour, holidayColour, holidayCountry, punchHoles, repeats, autoNotes, font, pageNumbers, state.templates],
+    [year, weekStart, weekly, notes, sides, weekendColour, holidayColour, holidayCountry, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, state.templates],
   );
 
   // Render the full year first, then open the print dialog (once the page fonts have loaded,

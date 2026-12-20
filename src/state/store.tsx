@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useReducer, type Dispatc
 import { DEFAULT_TEMPLATES } from '../model/defaultTemplates';
 import { DEFAULT_NOTES, type NotesSettings, type PlacedBlock, type TemplateSet, type TemplateSlot } from '../model/types';
 import { Country } from '../model/holidays';
+import { SHAPE_STRENGTH, type ShapeMode } from '../model/shapes';
 import type { PunchHoles } from '../model/punchHoles';
 import type { RepeatItem } from '../model/repeats';
 
@@ -18,6 +19,8 @@ export interface Settings {
   holidayCountry: Country;
   punchHoles: PunchHoles;
   repeats: RepeatItem[]; // tasks that repeat, shown in the to-do blocks
+  shapes: ShapeMode; // pale background icons on the pages
+  shapeStrength: number; // percent, see SHAPE_STRENGTH
   pageNumbers: boolean; // print the page number at the bottom outer corner (off by default)
   font: string; // id of the page font preset (see FONTS in themes.ts)
   autoNotes: boolean; // add notes pages where repeating tasks don't fit (off by default)
@@ -164,6 +167,8 @@ function initialState(): State {
       punchHoles: '2',
       repeats: [],
       font: 'nunito',
+      shapes: 'mixed',
+      shapeStrength: SHAPE_STRENGTH.default,
       pageNumbers: false,
       autoNotes: false,
     },

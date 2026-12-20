@@ -120,7 +120,7 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   // Pale background icons. Pages without a month (yearly pages, intro, blank) get the festive set.
   pages.forEach((p, i) => {
     const special = p.ctx.theme.name === DEFAULT_THEME.name;
-    p.ctx.shapes = pageShapes(p.ctx.kind, p.ctx.month, special, i, 0.3);
+    p.ctx.shapes = pageShapes(p.ctx.kind, p.ctx.month, special, i, config.shapes, config.shapeStrength);
   });
 
   // Page numbers count from the cover (page 1), but are printed only from the year overview on (page 4).

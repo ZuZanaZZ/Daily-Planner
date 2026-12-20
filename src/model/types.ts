@@ -1,6 +1,7 @@
 import type { PunchHoles } from './punchHoles';
 import type { RepeatItem } from './repeats';
 import { Country } from "./holidays";
+import type { ShapeMode } from './shapes';
 
 // Page geometry is in millimetres so the screen preview matches the print.
 export const PAGE = {
@@ -88,6 +89,8 @@ export interface PlannerConfig {
   autoNotes: boolean;
   font: string;
   pageNumbers: boolean;
+  shapes: ShapeMode;
+  shapeStrength: number;
 }
 
 /** Where extra notes pages go, and how many at each spot. */
