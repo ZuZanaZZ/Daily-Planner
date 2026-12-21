@@ -1,26 +1,13 @@
 import type { IconType } from 'react-icons';
 import {
-  LuAnchor, LuApple, LuBackpack, LuBell, LuBike, LuBird, LuBookOpen, LuBug, LuCake, LuCandy, LuCherry, LuCitrus,
-  LuCloudRain, LuCloudSnow, LuClover, LuCoffee, LuCookie, LuEgg, LuFish, LuFlower, LuFlower2, LuGhost, LuGift,
-  LuGlasses, LuGraduationCap, LuHeart, LuHeartHandshake, LuIceCreamCone, LuLeaf, LuMail, LuMoon, LuMountainSnow,
-  LuPartyPopper, LuPencil, LuRabbit, LuSailboat, LuShell, LuSnowflake, LuSparkle, LuSparkles, LuSprout, LuSquirrel,
-  LuStar, LuSun, LuSunrise, LuTent, LuTreePalm, LuTreePine, LuUmbrella, LuWaves, LuWheat, LuWind,
+  LuApple, LuBackpack, LuBeer, LuBell, LuBike, LuBird, LuCake, LuCandy, LuCandyCane, LuCarrot, LuCherry, LuCitrus, LuClover, LuCoffee, LuCrown, LuCupSoda, LuDonut, LuEgg, LuFish, LuFlame, LuFlower, LuFlower2, LuGhost, LuGift, LuGlasses, LuGraduationCap, LuGrape, LuHeart, LuIceCreamCone, LuLeaf, LuMail, LuMoon, LuMountainSnow, LuPartyPopper, LuPencil, LuRabbit, LuSailboat, LuShell, LuShoppingBag, LuSnowflake, LuSoup, LuSparkle, LuSparkles, LuSprout, LuStar, LuSun, LuTent, LuTreePalm, LuTreePine, LuUmbrella, LuWaves, LuWind, LuWine,
 } from 'react-icons/lu';
 import { scatter } from '../model/shapes';
 import type { PageShapes } from '../model/types';
 
 /** Icon name (as in MONTH_SHAPES) to component. Add new icons here and in shapes.ts. */
 const SHAPE_ICONS: Record<string, IconType> = {
-  Anchor: LuAnchor, Apple: LuApple, Backpack: LuBackpack, Bell: LuBell, Bike: LuBike, Bird: LuBird, BookOpen: LuBookOpen,
-  Bug: LuBug, Cake: LuCake, Candy: LuCandy, Cherry: LuCherry, Citrus: LuCitrus, CloudRain: LuCloudRain,
-  CloudSnow: LuCloudSnow, Clover: LuClover, Coffee: LuCoffee, Cookie: LuCookie, Egg: LuEgg, Fish: LuFish,
-  Flower: LuFlower, Flower2: LuFlower2, Ghost: LuGhost, Gift: LuGift, Glasses: LuGlasses,
-  GraduationCap: LuGraduationCap, Heart: LuHeart, HeartHandshake: LuHeartHandshake, IceCreamCone: LuIceCreamCone,
-  Leaf: LuLeaf, Mail: LuMail, Moon: LuMoon, MountainSnow: LuMountainSnow, PartyPopper: LuPartyPopper,
-  Pencil: LuPencil, Rabbit: LuRabbit, Sailboat: LuSailboat, Shell: LuShell, Snowflake: LuSnowflake,
-  Sparkle: LuSparkle, Sparkles: LuSparkles, Sprout: LuSprout, Squirrel: LuSquirrel, Star: LuStar, Sun: LuSun,
-  Sunrise: LuSunrise, Tent: LuTent, TreePalm: LuTreePalm, TreePine: LuTreePine, Umbrella: LuUmbrella,
-  Waves: LuWaves, Wheat: LuWheat, Wind: LuWind,
+  Apple: LuApple, Backpack: LuBackpack, Beer: LuBeer, Bell: LuBell, Bike: LuBike, Bird: LuBird, Cake: LuCake, Candy: LuCandy, CandyCane: LuCandyCane, Carrot: LuCarrot, Cherry: LuCherry, Citrus: LuCitrus, Clover: LuClover, Coffee: LuCoffee, Crown: LuCrown, CupSoda: LuCupSoda, Donut: LuDonut, Egg: LuEgg, Fish: LuFish, Flame: LuFlame, Flower: LuFlower, Flower2: LuFlower2, Ghost: LuGhost, Gift: LuGift, Glasses: LuGlasses, GraduationCap: LuGraduationCap, Grape: LuGrape, Heart: LuHeart, IceCreamCone: LuIceCreamCone, Leaf: LuLeaf, Mail: LuMail, Moon: LuMoon, MountainSnow: LuMountainSnow, PartyPopper: LuPartyPopper, Pencil: LuPencil, Rabbit: LuRabbit, Sailboat: LuSailboat, Shell: LuShell, ShoppingBag: LuShoppingBag, Snowflake: LuSnowflake, Soup: LuSoup, Sparkle: LuSparkle, Sparkles: LuSparkles, Sprout: LuSprout, Star: LuStar, Sun: LuSun, Tent: LuTent, TreePalm: LuTreePalm, TreePine: LuTreePine, Umbrella: LuUmbrella, Waves: LuWaves, Wind: LuWind, Wine: LuWine,
 };
 
 /** Pale icons scattered behind a page's content. */

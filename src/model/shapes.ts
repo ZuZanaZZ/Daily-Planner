@@ -14,18 +14,18 @@ export const SHAPE_STRENGTH = { min: 10, max: 60, step: 5, default: 30 };
 
 /** Lucide icon names (react-icons/lu, without the "Lu" prefix) that belong to each month. January = index 0. */
 export const MONTH_SHAPES: string[][] = [
-  ['Snowflake', 'CloudSnow', 'MountainSnow', 'Coffee', 'Star'], // January
-  ['Heart', 'HeartHandshake', 'Gift', 'Mail', 'Candy'], // February
-  ['Sprout', 'Leaf', 'Clover', 'Wind', 'CloudRain'], // March
-  ['Umbrella', 'CloudRain', 'Egg', 'Rabbit', 'Bird'], // April
-  ['Flower', 'Flower2', 'Bug', 'Cherry', 'Sprout'], // May
-  ['Sun', 'IceCreamCone', 'Glasses', 'Sunrise', 'Bike'], // June
-  ['Waves', 'Shell', 'Anchor', 'Fish', 'Sailboat'], // July
-  ['TreePalm', 'Citrus', 'Apple', 'Sun', 'Tent'], // August
-  ['Backpack', 'Pencil', 'BookOpen', 'GraduationCap', 'Leaf'], // September
-  ['Ghost', 'Moon', 'Candy', 'Wheat', 'Squirrel'], // October
-  ['Leaf', 'Coffee', 'Cookie', 'Wind', 'BookOpen'], // November
-  ['TreePine', 'Gift', 'Snowflake', 'Star', 'Bell'], // December
+  ['Snowflake', 'MountainSnow', 'Coffee', 'Crown', 'Sparkles'], // January: winter sports, hot drinks, Three Kings, New Year
+  ['Heart', 'Donut', 'Mail', 'Gift', 'Coffee'], // February: Valentine's Day, fastelavn buns, hot chocolate
+  ['Sprout', 'Clover', 'Flower2', 'Bird', 'Umbrella'], // March: first spring, St Patrick's Day, Women's Day
+  ['Egg', 'Rabbit', 'Carrot', 'Umbrella', 'Flame'], // April: Easter, April showers, bonfire night on April 30
+  ['Flower', 'Bike', 'Cherry', 'Heart', 'Tent'], // May: blossoms, cycling, Mother's Day, first camping
+  ['Sun', 'IceCreamCone', 'Flame', 'Glasses', 'Cherry'], // June: ice cream, Sankt Hans bonfire, sunglasses
+  ['Waves', 'Shell', 'Sailboat', 'CupSoda', 'Fish'], // July: beach, sailing, cold drinks
+  ['TreePalm', 'Citrus', 'Grape', 'Tent', 'Backpack'], // August: holidays, camping, summer fruit
+  ['Backpack', 'Pencil', 'Apple', 'GraduationCap', 'Leaf'], // September: back to school, first apples
+  ['Ghost', 'Moon', 'Candy', 'Beer', 'Apple'], // October: Halloween, harvest, beer festivals, apple picking
+  ['Leaf', 'Soup', 'Coffee', 'ShoppingBag', 'Wind'], // November: windy autumn, soup, Black Friday
+  ['TreePine', 'Gift', 'CandyCane', 'Wine', 'Bell'], // December: Christmas, sweets, mulled wine
 ];
 
 /** The festive set for the blank page, the intro and the yearly pages (they don't belong to a month). */
@@ -51,8 +51,8 @@ function seeded(seed: number) {
 }
 
 /**
- * A frame of shapes, not a random scatter: big ones bleeding off the four corners, medium ones on the side
- * edges, and two small accents in the middle. Positions only vary a little from page to page.
+ * A frame of shapes, not a random scatter: big ones bleeding off the four corners (some bigger still), medium
+ * ones on the side edges, one each on the top and bottom edge, and two small accents in the middle. Positions only vary a little from page to page.
  */
 export function scatter(names: string[], seed: number, pageW = 148, pageH = 210): ShapeSpot[] {
   const rand = seeded(seed);
@@ -63,7 +63,7 @@ export function scatter(names: string[], seed: number, pageW = 148, pageH = 210)
 
   // Corners: only about a tenth to a quarter of each shape hangs off the page (the page clips it).
   for (const [right, bottom] of [[false, false], [true, false], [false, true], [true, true]]) {
-    const size = 24 + rand() * 10;
+    const size = (24 + rand() * 10) * (rand() < 0.5 ? 1.4 : 1);
     const out = size * (0.08 + rand() * 0.15);
     add(size, right ? pageW - size + out : -out, bottom ? pageH - size + out : -out, 40);
   }
@@ -75,6 +75,12 @@ export function scatter(names: string[], seed: number, pageW = 148, pageH = 210)
     add(size, right ? pageW - size + out : -out, band * pageH - size / 2 + (rand() - 0.5) * 20, 50);
     right = !right;
   }
+  // Top and bottom edge: one medium shape each, somewhere between the corners.
+  for (const bottom of [false, true]) {
+    const size = 14 + rand() * 6;
+    const out = size * (0.12 + rand() * 0.15);
+    add(size, 45 + rand() * 40, bottom ? pageH - size + out : -out, 50);
+  }
   // Two small accents in the middle.
   for (let k = 0; k < 2; k++) {
     const size = 7 + rand() * 3;
@@ -83,7 +89,7 @@ export function scatter(names: string[], seed: number, pageW = 148, pageH = 210)
   return spots;
 }
 
-/** What to draw behind a page's content (nothing for the cover). */
+/** What to draw behind a page's content. */
 export function pageShapes(
   kind: PageKind,
   month: number,
@@ -92,8 +98,8 @@ export function pageShapes(
   mode: ShapeMode,
   strength: number,
 ): PageShapes | undefined {
-  if (kind === 'cover' || mode === 'off') return undefined;
-  const set = special || kind === 'blank' || kind === 'intro' ? SPECIAL_SHAPES : MONTH_SHAPES[month];
+  if (mode === 'off') return undefined;
+  const set = special || kind === 'cover' || kind === 'blank' || kind === 'intro' ? SPECIAL_SHAPES : MONTH_SHAPES[month];
   // Old saves held a word (subtle/medium/strong) instead of a number: fall back to the default.
   const percent = Number.isFinite(Number(strength)) ? Number(strength) : SHAPE_STRENGTH.default;
   return { names: mode === 'single' ? [set[0]] : set, seed, strength: percent / 100 };
