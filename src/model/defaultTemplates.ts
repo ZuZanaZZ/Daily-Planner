@@ -53,6 +53,14 @@ export const BLANK_PAGE: PageTemplate = {
   blocks: [],
 };
 
+/** First page of each month's booklet: just the month name. Not a template slot, so no editor button. */
+export const MONTH_INTRO_PAGE: PageTemplate = {
+  id: 'month-intro',
+  name: 'Month intro',
+  kind: 'month-intro',
+  blocks: [{ id: 'h', type: 'header', x: 0, y: 14, w: 12, h: 8, props: { align: 'center' } }],
+};
+
 const intro: PageTemplate = {
   id: 'intro',
   name: 'Intro',

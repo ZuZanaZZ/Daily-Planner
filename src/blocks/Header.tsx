@@ -14,6 +14,14 @@ export function Header({ ctx, props }: BlockProps<{ align: 'left' | 'center' | '
     );
   }
 
+  if (ctx.kind === 'month-intro') {
+    return (
+      <div className={cls}>
+        <span className="blk-header__title">{monthName(ctx.locale, ctx.month)}</span>
+      </div>
+    );
+  }
+
   if (ctx.kind === 'intro') {
     return (
       <div className={cls}>

@@ -48,7 +48,7 @@ export interface Theme {
   textStroke?: string; // thickens thin fonts
 }
 
-export type PageKind = 'cover'| 'blank' | 'intro' | 'year' |'month-spread' | 'month-plan' | 'weekly' | 'daily' | 'notes';
+export type PageKind = 'cover'| 'blank' | 'intro' | 'year' | 'month-intro' | 'month-spread' | 'month-plan' | 'weekly' | 'daily' | 'notes';
 
 /** Which palette section a block belongs to. */
 export type BlockGroup = 'daily' | 'month' | 'year' | 'general';
@@ -94,6 +94,7 @@ export interface PlannerConfig {
   pageNumbers: boolean;
   shapes: ShapeMode;
   shapeStrength: number;
+  booklet: boolean; // one booklet per month (folded A4 sheets), see bookletSheets
 }
 
 /** Where extra notes pages go, and how many at each spot. */
@@ -138,5 +139,6 @@ export interface PageContext {
   punchHoles?: PunchHoles; // binder hole pattern drawn on the page
   repeats?: string[]; // repeating tasks due on this date, daily pages only
   shapes?: PageShapes; // pale icons drawn behind the content; unset = none
+  booklet?: number; // booklet mode: which booklet (0-11, the month) the page is printed in
   pageNo?: number; // printed page number (the cover is 1); unset = no number on this page
 }
