@@ -1,7 +1,7 @@
 import { daysInMonth } from './calendar';
 import { pageShapes } from '../model/shapes';
 import { DEFAULT_THEME, MONTH_THEMES, withFont } from '../model/themes';
-import { BLANK_PAGE } from '../model/defaultTemplates';
+import { BLANK_PAGE, MONTH_INTRO_PAGE } from '../model/defaultTemplates';
 import { holidaysFor, notableDaysFor } from '../model/holidays';
 import { repeatsFor, repeatsForMonth, repeatsForWeek, repeatsForYear, todoSlots } from '../model/repeats';
 import type {
@@ -84,10 +84,26 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   const holidays = config.holidayColour ? holidaysFor(config.holidayCountry, config.year) : new Map<string, string>();
   const notable = config.notableDays ? notableDaysFor(config.holidayCountry, config.year) : new Map<string, string>();
 
+  // Booklet mode: index of the first page of each month's booklet (January's also holds the yearly pages).
+  const bookletStarts: number[] = [];
+
   for (let m = 0; m < 12; m++) {
-    // Double-sided: a spread must start on a left-hand (odd) page so both halves
-    // face each other. Single-sided pages never face each other, so no filler.
-    if (config.sides === 'double' && pages.length % 2 === 0) push('notes', m === 0 ? 0 : m - 1);
+    if (config.booklet) {
+      // Finish the previous booklet with notes pages: a folded sheet holds 4 pages.
+      while (m > 0 && pages.length % 4 !== 0) push('notes', m - 1);
+      bookletStarts.push(m === 0 ? 0 : pages.length);
+      // The month intro is a right-hand (even) page, so the spread after it starts on a left-hand page.
+      if (pages.length % 2 === 1) push('notes', m === 0 ? 0 : m - 1);
+      pages.push({
+        key: `month-intro-${m}`,
+        template: MONTH_INTRO_PAGE,
+        ctx: { ...base, kind: 'month-intro', month: m, theme: withFont(MONTH_THEMES[m], config.font) },
+      });
+    } else if (config.sides === 'double' && pages.length % 2 === 0) {
+      // Double-sided: a spread must start on a left-hand (odd) page so both halves
+      // face each other. Single-sided pages never face each other, so no filler.
+      push('notes', m === 0 ? 0 : m - 1);
+    }
     push('monthCalendar', m);
     const monthItems = repeatsForMonth(config.repeats, m);
     push('monthPlan', m, { repeats: monthItems });
@@ -119,6 +135,15 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
 
   for (let i = 0; i < notesAt('end'); i++) push('notes', 11, { theme: withFont(DEFAULT_THEME, config.font) });
 
+  if (config.booklet) {
+    while (pages.length % 4 !== 0) push('notes', 11);
+    let b = 0;
+    pages.forEach((p, i) => {
+      while (b < 11 && i >= bookletStarts[b + 1]) b++;
+      p.ctx.booklet = b;
+    });
+  }
+
   // Pale background icons. Pages without a month (yearly pages, intro, blank) get the festive set.
   pages.forEach((p, i) => {
     const special = p.ctx.theme.name === DEFAULT_THEME.name;
@@ -128,7 +153,7 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
   // Page numbers count from the cover (page 1), but are printed only from the year overview on (page 4).
   if (config.pageNumbers) {
     pages.forEach((p, i) => {
-      if (i >= 3) p.ctx.pageNo = i + 1;
+      if (i >= 3 && p.ctx.kind !== 'month-intro') p.ctx.pageNo = i + 1;
     });
   }
 

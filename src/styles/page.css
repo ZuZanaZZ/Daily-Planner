@@ -86,6 +86,16 @@
   transform: rotate(180deg);
 }
 
+/* Booklet sheets: a faint line where the sheet is folded. */
+.sheet--fold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(148.5mm - 0.125mm);
+  border-left: 0.25mm dashed #d6cfdc;
+}
+
 .cut-mark {
   position: absolute;
   left: calc(148.5mm - 0.1mm);

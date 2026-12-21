@@ -17,6 +17,8 @@ export interface Settings {
   weekendColour: true | false;
   holidayColour: true | false;
   holidayCountry: Country;
+  booklet: boolean; // print one booklet per month (A4 sheets folded in half)
+  foldLine: boolean; // faint fold line on booklet sheets
   notableDays: true | false; // show names of notable working days (Mother's Day...) on daily pages
   punchHoles: PunchHoles;
   repeats: RepeatItem[]; // tasks that repeat, shown in the to-do blocks
@@ -165,6 +167,8 @@ function initialState(): State {
       weekendColour: true,
       holidayColour: false,
       holidayCountry: 'dk',
+      booklet: false,
+      foldLine: true,
       notableDays: false,
       punchHoles: '2',
       repeats: [],

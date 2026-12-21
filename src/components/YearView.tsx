@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode
 import { flushSync } from 'react-dom';
 import { Page } from './Page';
 import { formatDate, monthName } from '../generator/calendar';
-import { cutAndStack, type Sheet, type Slot } from '../generator/imposition';
+import { bookletSheets, cutAndStack, type Sheet, type Slot } from '../generator/imposition';
 import { sideOf } from '../generator/year';
 import { PAGE, type Margins, type PlannerPage } from '../model/types';
 
@@ -15,6 +15,10 @@ interface Props {
   layout: PrintLayout;
   flip: DuplexFlip;
   sides: 'double' | 'single';
+  /** One booklet per month: sheets are folded in half instead of cut and stacked. */
+  booklet?: boolean;
+  /** Faint line down the middle of booklet sheets. */
+  foldLine?: boolean;
   /** Render every page now (used when printing). */
   renderAll?: boolean;
 }
@@ -44,6 +48,8 @@ function describePage(p: PlannerPage): string {
       return 'Blank'
     case 'intro':
       return 'Intro';
+    case 'month-intro':
+      return monthName(LOCALE, ctx.month);
     case 'year':
       return 'Yearly';
     case 'month-spread':
@@ -62,7 +68,7 @@ function describePage(p: PlannerPage): string {
   }
 }
 
-export function YearView({ pages, margins, layout, flip, sides, renderAll = false }: Props) {
+export function YearView({ pages, margins, layout, flip, sides, booklet = false, foldLine = true, renderAll = false }: Props) {
   const mainRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState<string | null>(null);
@@ -112,21 +118,27 @@ export function YearView({ pages, margins, layout, flip, sides, renderAll = fals
       // Flipping on the long edge turns the back upside down, so rotate it.
       const rotated = face === 'back' && flip === 'long';
       return (
-        <div className={`sheet${rotated ? ' sheet--rotated' : ''}`}>
+        <div className={`sheet${rotated ? ' sheet--rotated' : ''}${booklet && foldLine ? ' sheet--fold' : ''}`}>
           {renderSlot(a)}
           {renderSlot(b)}
-          <CutMarks />
+          {!booklet && <CutMarks />}
         </div>
       );
     };
 
     const faces = sides === 'double' ? (['front', 'back'] as const) : (['front'] as const);
-    return cutAndStack(pages.length, sides).flatMap((s, i) =>
+    // Booklet mode: the pages of each month's booklet get their own run of folded sheets.
+    const sheetList: { s: Sheet; name: string }[] = booklet
+      ? bookletRanges(pages).flatMap(({ start, count, month }) =>
+          bookletSheets(start, count).map((s, i) => ({ s, name: `${monthName(LOCALE, month)} · sheet ${i + 1}` })),
+        )
+      : cutAndStack(pages.length, sides).map((s, i) => ({ s, name: `Sheet ${i + 1}` }));
+    return sheetList.flatMap(({ s, name }, i) =>
       faces.map((face) => {
         const [a, b] = faceSlots(s, face);
         return {
           id: `s${i}-${face}`,
-          label: sides === 'double' ? `Sheet ${i + 1} · ${face}` : `Sheet ${i + 1}`,
+          label: sides === 'double' ? `${name} · ${face}` : name,
           sub: `${slotName(a)} · ${slotName(b)}`,
           widthMm: 297,
           heightMm: 210,
@@ -134,7 +146,7 @@ export function YearView({ pages, margins, layout, flip, sides, renderAll = fals
         };
       }),
     );
-  }, [pages, margins, layout, flip, sides]);
+  }, [pages, margins, layout, flip, sides, booklet, foldLine]);
 
   // Highlight the item at the top of the big view while scrolling.
   useEffect(() => {
@@ -364,6 +376,18 @@ function FlipEdges({ flip }: { flip: DuplexFlip }) {
       ))}
     </>
   );
+}
+
+/** First page and page count of each booklet (the pages carry their booklet number in booklet mode). */
+function bookletRanges(pages: PlannerPage[]): { start: number; count: number; month: number }[] {
+  const ranges: { start: number; count: number; month: number }[] = [];
+  pages.forEach((p, i) => {
+    const month = p.ctx.booklet ?? 0;
+    const last = ranges[ranges.length - 1];
+    if (last && last.month === month) last.count++;
+    else ranges.push({ start: i, count: 1, month });
+  });
+  return ranges;
 }
 
 function CutMarks() {

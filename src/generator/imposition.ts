@@ -45,3 +45,19 @@ export function cutAndStack(pageCount: number, sides: 'double' | 'single' = 'dou
 
   return result;
 }
+
+/**
+ * Booklet imposition for one month: the sheets are folded in half and nested, first sheet outermost.
+ * `count` pages (a multiple of 4) start at page index `start`. Sheet i holds the last-but-2i page
+ * next to page 2i on the front, and page 2i+1 next to the second-to-last-but-2i page on the back.
+ */
+export function bookletSheets(start: number, count: number): Sheet[] {
+  const result: Sheet[] = [];
+  for (let i = 0; i < count / 4; i++) {
+    result.push({
+      front: [start + count - 1 - 2 * i, start + 2 * i],
+      back: [start + 2 * i + 1, start + count - 2 - 2 * i],
+    });
+  }
+  return result;
+}

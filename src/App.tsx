@@ -11,17 +11,20 @@ const params = new URLSearchParams(window.location.search);
 
 export function App() {
   const { state } = useStore();
-  const { year, weekStart, weekly, layout, flip, notes, sides, weekendColour, holidayColour, holidayCountry, notableDays, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength } = state.settings;
+  const { year, weekStart, weekly, layout: settingsLayout, flip, notes, sides: settingsSides, weekendColour, holidayColour, holidayCountry, notableDays, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, booklet, foldLine } = state.settings;
+  // Booklets need A4 sheets, double-sided and no binder holes, whatever is chosen below.
+  const layout = booklet ? 'a4' : settingsLayout;
+  const sides = booklet ? 'double' : settingsSides;
   const [view, setView] = useState<'editor' | 'year'>(params.get('view') === 'year' ? 'year' : 'editor');
   const [printing, setPrinting] = useState(false);
 
   const pages = useMemo(
     () =>
       buildYear(
-        { year, weekStart, weekly, locale: LOCALE, margins: DEFAULT_MARGINS, notes, sides, weekendColour, holidayColour, holidayCountry, notableDays, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength },
+        { year, weekStart, weekly, locale: LOCALE, margins: DEFAULT_MARGINS, notes, sides, weekendColour, holidayColour, holidayCountry, notableDays, punchHoles: booklet ? 'none' : punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, booklet },
         state.templates,
       ),
-    [year, weekStart, weekly, notes, sides, weekendColour, holidayColour, holidayCountry, notableDays, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, state.templates],
+    [year, weekStart, weekly, notes, sides, weekendColour, holidayColour, holidayCountry, notableDays, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, booklet, state.templates],
   );
 
   // Render the full year first, then open the print dialog (once the page fonts have loaded,
@@ -65,6 +68,8 @@ export function App() {
             layout={layout}
             flip={flip}
             sides={sides}
+            booklet={booklet}
+            foldLine={foldLine}
             renderAll={printing}
           />
         ) : (
@@ -78,7 +83,7 @@ export function App() {
             i
           </button>
           <div id="print-help" className="help__panel" role="tooltip">
-            <strong>How to print:</strong> <PrintSteps layout={layout} sides={sides} flip={flip} />
+            <strong>How to print:</strong> <PrintSteps layout={layout} sides={sides} flip={flip} booklet={booklet} />
           </div>
         </aside>
       )}
@@ -87,12 +92,20 @@ export function App() {
 }
 
 /** Print instructions for the chosen paper and sides. */
-function PrintSteps(props: { layout: 'a4' | 'a5'; sides: 'double' | 'single'; flip: 'short' | 'long' }) {
-  const { layout, sides, flip } = props;
+function PrintSteps(props: { layout: 'a4' | 'a5'; sides: 'double' | 'single'; flip: 'short' | 'long'; booklet: boolean }) {
+  const { layout, sides, flip, booklet } = props;
   const common = 'scale 100% / “actual size”, margins none.';
   const cut =
     ' Keep the sheets in order, cut the whole stack in half along the marks, then put the left-half stack on top of the right-half stack.';
 
+  if (booklet) {
+    return (
+      <>
+        print on A4 double-sided, flip on the <b>{flip} edge</b>, {common} Each month is one booklet: fold its sheets in
+        half along the line and nest them, first sheet outermost.
+      </>
+    );
+  }
   if (layout === 'a4' && sides === 'double') {
     return (
       <>

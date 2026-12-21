@@ -10,7 +10,10 @@ interface Props {
 /** "Settings" dropdown in the top bar, grouped into Planner / Printing / Design file. */
 export function SettingsMenu({ pageCount }: Props) {
   const { state, dispatch } = useStore();
-  const { layout, flip, sides, pageNumbers } = state.settings;
+  const { flip, pageNumbers, booklet, foldLine } = state.settings;
+  // Booklets are always A4, double-sided.
+  const layout = booklet ? 'a4' : state.settings.layout;
+  const sides = booklet ? 'double' : state.settings.sides;
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
@@ -49,6 +52,7 @@ export function SettingsMenu({ pageCount }: Props) {
                 <span>Print on</span>
                 <select
                   value={layout}
+                  disabled={booklet}
                   onChange={(e) => dispatch({ type: 'setSettings', settings: { layout: e.target.value as 'a4' | 'a5' } })}
                 >
                   <option value="a4">A4, 2 pages per side (cut & stack)</option>
@@ -59,6 +63,7 @@ export function SettingsMenu({ pageCount }: Props) {
                 <span>Sides</span>
                 <select
                   value={sides}
+                  disabled={booklet}
                   onChange={(e) =>
                     dispatch({ type: 'setSettings', settings: { sides: e.target.value as 'double' | 'single' } })
                   }
@@ -86,15 +91,37 @@ export function SettingsMenu({ pageCount }: Props) {
               <label className="notes-fields__check">
                 <input
                   type="checkbox"
+                  checked={booklet}
+                  onChange={(e) => dispatch({ type: 'setSettings', settings: { booklet: e.target.checked } })}
+                />
+                Booklets (one per month)
+              </label>
+              {booklet && (
+                <label className="notes-fields__check">
+                  <input
+                    type="checkbox"
+                    checked={foldLine}
+                    onChange={(e) => dispatch({ type: 'setSettings', settings: { foldLine: e.target.checked } })}
+                  />
+                  Fold line
+                </label>
+              )}
+            </div>
+            <div className="menu__group">
+              <label className="notes-fields__check">
+                <input
+                  type="checkbox"
                   checked={pageNumbers}
                   onChange={(e) => dispatch({ type: 'setSettings', settings: { pageNumbers: e.target.checked } })}
                 />
                 Page numbers
               </label>
             </div>
-            <div className="menu__group">
-              <PunchFields />
-            </div>
+            {!booklet && (
+              <div className="menu__group">
+                <PunchFields />
+              </div>
+            )}
             <p className="menu__info">
               {pageCount} A5 pages · {sheets} {layout === 'a4' ? 'A4' : 'A5'} sheets
               {sides === 'single' ? ' (no backs, ring margin always on the left)' : ''}
