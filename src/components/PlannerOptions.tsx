@@ -37,7 +37,6 @@ export function PlannerOptions() {
   return (
     <>
       <SubSection title="Save and load designs">
-          <p className="ed-hint">Save your page designs to a file and reuse them next year.</p>
           <div className="menu__row">
             <button onClick={saveDesign}>Save design</button>
             <button onClick={() => fileInput.current?.click()}>Load design</button>

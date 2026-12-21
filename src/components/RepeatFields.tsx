@@ -47,7 +47,7 @@ export function RepeatFields() {
 
   return (
     <>
-      <p className="ed-hint">Shown first in the to-do blocks on the days they fall on.</p>
+      <p className="ed-hint">Shown first in the to-do blocks.</p>
       <div className="notes-fields">
         <div className="notes-fields__row">
           <label className="notes-fields__check">
@@ -60,9 +60,7 @@ export function RepeatFields() {
           </label>
         </div>
       </div>
-      <p className="ed-hint">
-        Adds notes pages only where tasks don't fit, after the notes pages you set under Page templates &gt; Notes.
-      </p>
+      <p className="ed-hint">Adds notes pages only where tasks don't fit.</p>
       {FREQUENCIES.map(({ value, label }) => {
         const items = repeats.filter((r) => r.frequency === value);
         // Warnings for the page this frequency lists on (daily tasks: the daily page, and so on).

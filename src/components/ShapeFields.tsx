@@ -10,7 +10,7 @@ export function ShapeFields() {
 
   return (
     <>
-      <p className="ed-hint">Pale icons that belong to each month, drawn behind the content.</p>
+      <p className="ed-hint">Pale icons behind the content.</p>
       <div className="fields">
         <label className="field field--wide">
           <span>Shapes</span>

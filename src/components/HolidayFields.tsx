@@ -9,8 +9,11 @@ export function HolidayFields() {
   return (
     <>
       <p className="ed-hint">
-        Weekend: tinted date header. Public holiday: a darker tint and its name, also on a weekend. Notable day: just
-        its name.
+        Weekend: tint.
+        <br />
+        Holiday: darker tint and name.
+        <br />
+        Notable day: name only with a star.
       </p>
       <div className="notes-fields">
         <div className={`notes-fields__row${weekendColour ? '' : ' is-off'}`}>
@@ -46,9 +49,6 @@ export function HolidayFields() {
           </label>
         </div>
       </div>
-      {notableDays && (
-        <p className="ed-hint">Names working days worth knowing (Mother's Day, local traditions) without colouring the header.</p>
-      )}
 
       {(holidayColour || notableDays) && (
         <div className="fields">

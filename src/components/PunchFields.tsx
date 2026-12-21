@@ -7,7 +7,6 @@ export function PunchFields() {
 
   return (
     <>
-      <p className="ed-hint">Circles on the binding edge show where to punch.</p>
       <div className="fields">
         <label className="field field--wide">
           <span>Pattern</span>
@@ -24,6 +23,7 @@ export function PunchFields() {
           </select>
         </label>
       </div>
+      <p className="ed-hint">Circles on the binding edge show where to punch.</p>
     </>
   );
 }

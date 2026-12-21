@@ -20,10 +20,8 @@ export function PropertiesPanel({ slot, block, onSelect }: Props) {
       <div className="ed-props">
         <h3>Page</h3>
         <p className="ed-hint">
-          Click a block to edit it. Drag to move, drag the corner to resize. Keyboard: arrows move, Shift+arrows
-          resize, Delete removes.
+          Drag to move or resize. Arrows move, Shift+arrows resize, Delete removes. Red outline: blocks overlap.
         </p>
-        <p className="ed-hint">Blocks outlined in red overlap another block.</p>
         <button
           className="danger"
           onClick={() => {

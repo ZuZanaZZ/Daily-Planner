@@ -51,7 +51,6 @@ export function BlockPalette({ group, onAdd }: Props) {
    
   return (
     <div className="ed-palette">
-      <p className="ed-hint">Drag or click a block to add.</p>
       <div>
         <input type="text" placeholder="Search for blocks" value={query} onChange={(e) => setQuery(e.target.value)}/>
       </div>
