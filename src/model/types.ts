@@ -34,8 +34,10 @@ export function contentWidthMm(m: Margins): number {
 
 export interface Theme {
   name: string;
-  primary: string; // headings, accents
-  accent: string; // highlights, checkboxes
+  primary: string; // darkest: headings and text
+  accent: string; // highlights, checkboxes, shapes
+  accent2: string; // wheel neighbour: shapes, block and weekend fills
+  accent3: string; // the other neighbour
   soft: string; // light fills
   line: string; // ruling lines
   text: string;

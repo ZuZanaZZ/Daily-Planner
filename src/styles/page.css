@@ -51,7 +51,7 @@
 
 .page__tint {
   border-radius: 1.5mm;
-  background: color-mix(in srgb, var(--page-soft) 70%, var(--page-paper));
+  background: var(--page-fill2);
 }
 
 /* ...and a stronger title bar on the hourly planner. */
@@ -106,6 +106,14 @@
   color: var(--page-accent);
 }
 
+.page__shape:nth-child(3n + 2) {
+  color: var(--page-accent2);
+}
+
+.page__shape:nth-child(3n) {
+  color: var(--page-accent3);
+}
+
 .page__content {
   position: relative;
   display: grid;
@@ -133,7 +141,7 @@
   line-height: 6mm;
   padding: 0 var(--page-block-padding);
   border-radius: 1.5mm;
-  background: var(--page-soft);
+  background: var(--page-fill2);
   color: var(--page-primary);
   font-weight: 700;
   font-size: 3.2mm;
@@ -196,7 +204,7 @@
   font-size: 6mm;
   letter-spacing: 1.5mm;
   text-transform: uppercase;
-  color: var(--page-accent);
+  color: var(--page-primary);
 }
 
 .blk-header--cover .blk-header__big {
@@ -289,7 +297,7 @@
 
 .blk-cal--mini .blk-cal__day.is-today {
   border-radius: 50%;
-  background: var(--page-accent);
+  background: var(--page-primary);
   color: #fff;
   font-weight: 700;
 }
@@ -386,7 +394,7 @@
   width: 3.6mm;
   height: 3.6mm;
   border-radius: 50%;
-  background: var(--page-accent);
+  background: var(--page-primary);
   color: #fff;
   font-size: 2.3mm;
   font-weight: 800;
@@ -475,7 +483,7 @@
 }
 
 .blk-week__day.is-today .blk-week__num {
-  background: var(--page-accent);
+  background: var(--page-primary);
   color: #fff;
   font-weight: 800;
 }
@@ -540,7 +548,7 @@
 }
 
 .blk-habits__cell.is-weekend {
-  background: var(--page-soft);
+  background: var(--page-fill2);
 }
 
 /* --- year in pixels --- */
@@ -577,7 +585,7 @@
 
 .blk-pixels__cell.is-empty {
   border: 0;
-  background: var(--page-soft);
+  background: var(--page-fill3);
 }
 
 /* --- month boxes (year) --- */
