@@ -49,14 +49,23 @@
   padding-right: var(--page-block-padding);
 }
 
+/* Weekend band; a public holiday (even on a weekend) gets the same colour, darker. */
+.page {
+  --page-band: color-mix(in srgb, var(--page-accent2) 32%, var(--page-paper));
+}
+
+.page--holiday {
+  --page-band: color-mix(in srgb, var(--page-accent2) 50%, var(--page-paper));
+}
+
 .page__tint {
   border-radius: 1.5mm;
-  background: var(--page-fill2);
+  background: var(--page-band);
 }
 
 /* ...and a stronger title bar on the hourly planner. */
 .page--tinted .page__block--schedule .blk-title {
-  background: color-mix(in srgb, var(--page-accent) 45%, var(--page-paper));
+  background: var(--page-band);
 }
 
 /* --- A4 sheet holding two A5 pages --- */
@@ -192,6 +201,13 @@
   line-height: 1.2;
   font-weight: 700;
   color: var(--page-primary);
+}
+
+.blk-header__notable-icon {
+  width: 2.4mm;
+  height: 2.4mm;
+  margin-right: 0.8mm;
+  vertical-align: -0.3mm;
 }
 
 .blk-header--cover {

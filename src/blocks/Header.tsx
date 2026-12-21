@@ -1,3 +1,4 @@
+import { LuSparkle } from 'react-icons/lu';
 import type { BlockProps } from './registry';
 import { formatDay, monthName } from '../generator/calendar';
 
@@ -47,7 +48,16 @@ export function Header({ ctx, props }: BlockProps<{ align: 'left' | 'center' | '
           <strong>{d.weekday}</strong>
           <br />
           {d.month} {ctx.year}
-          {(ctx.holiday ?? ctx.notable) && <span className="blk-header__holiday">{ctx.holiday ?? ctx.notable}</span>}
+          {ctx.holiday ? (
+            <span className="blk-header__holiday">{ctx.holiday}</span>
+          ) : (
+            ctx.notable && (
+              <span className="blk-header__holiday">
+                <LuSparkle className="blk-header__notable-icon" aria-hidden="true" />
+                {ctx.notable}
+              </span>
+            )
+          )}
         </span>
       </div>
     );

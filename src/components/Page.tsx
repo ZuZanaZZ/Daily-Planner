@@ -42,7 +42,7 @@ export const Page = memo(function Page({ template, ctx, margins, side, children,
 
   return (
     <div
-      className={`page${tinted ? ' page--tinted' : ''}`}
+      className={`page${tinted ? ' page--tinted' : ''}${ctx.holiday ? ' page--holiday' : ''}`}
       style={{
         ...themeVars(ctx.theme),
         width: `${PAGE.width}mm`,
