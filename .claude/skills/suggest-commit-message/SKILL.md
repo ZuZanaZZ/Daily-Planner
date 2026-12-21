@@ -25,7 +25,7 @@ Suggest only; the owner runs git.
 Changes to the app (API or UI):
 
 - `feat`: adds, adjusts or removes a feature. Visual changes to the UI count as `feat` too.
-- `fix`: fixes a bug of an earlier `feat`.
+
 - `refactor`: rewrites or restructures code without changing behaviour.
 - `perf`: a refactor that improves performance.
 - `style`: code style only (whitespace, formatting). Never for how the app looks.
