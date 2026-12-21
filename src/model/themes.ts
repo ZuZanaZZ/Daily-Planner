@@ -41,7 +41,7 @@ export const FONTS: { id: string; label: string; family: string; letterSpacing?:
   { id: 'chewy', label: 'Chewy', family: '"Chewy", "Segoe UI", system-ui, sans-serif', letterSpacing: '0.10em', sizeAdjust: '0.6' },
   { id: 'emilys', label: 'Emilys Candy', family: '"Emilys Candy", "Segoe UI", system-ui, sans-serif' },
   { id: 'roboto', label: 'Roboto', family: '"Roboto", "Segoe UI", system-ui, sans-serif' },
-  { id: 'playwrite', label: 'Playwrite ID', family: '"Playwrite ID", "Segoe UI", system-ui, sans-serif', letterSpacing: '0.15em', sizeAdjust: '0.31', textStroke: '0.12mm' },
+  { id: 'playwrite', label: 'Playwrite AT', family: '"Playwrite AT", "Segoe UI", system-ui, sans-serif', letterSpacing: '0.15em', sizeAdjust: '0.45' },
   { id: 'newrocker', label: 'New Rocker', family: '"New Rocker", "Segoe UI", system-ui, sans-serif', letterSpacing: '0.04em' },
 ];
 
