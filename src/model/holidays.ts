@@ -15,7 +15,8 @@ export const COUNTRIES: { code: Country; label: string }[] = [
 
 export type HolidayRule =
   | { month: number; day: number; name: string } // fixed date
-  | { easter: number; name: string }; // days from Easter Sunday
+  | { easter: number; name: string } // days from Easter Sunday
+  | { month: number; nth: number; weekday: number; name: string }; // e.g. 2nd Sunday of May (weekday 0 = Sunday)
 
 export const HOLIDAYS: Record<Country, HolidayRule[]> = {
   cz: [
@@ -53,7 +54,7 @@ export const HOLIDAYS: Record<Country, HolidayRule[]> = {
   ],
 
   // Great Prayer Day (Store Bededag) stopped being a public holiday in 2024.
-  // 24 Dec is widely observed in Denmark but is not an official public holiday.
+  // 24 Dec is widely observed in Denmark but is not an official public holiday (see NOTABLE_DAYS).
   dk: [
     { month: 0, day: 1, name: "New Year's Day" },
     { easter: -3, name: 'Maundy Thursday' },
@@ -65,6 +66,56 @@ export const HOLIDAYS: Record<Country, HolidayRule[]> = {
     { easter: 50, name: 'Whit Monday' },
     { month: 11, day: 25, name: 'Christmas Day' },
     { month: 11, day: 26, name: 'Second Day of Christmas' },
+  ],
+};
+
+/**
+ * Notable days: not days off work, but worth knowing (Mother's Day, Valentine's Day, local traditions).
+ * A short curated list per country. If one falls on a public holiday, the holiday name wins.
+ */
+export const NOTABLE_DAYS: Record<Country, HolidayRule[]> = {
+  cz: [
+    { month: 1, day: 14, name: "Valentine's Day" },
+    { month: 2, day: 8, name: "International Women's Day" },
+    { easter: -3, name: 'Maundy Thursday' },
+    { easter: 0, name: 'Easter Sunday' },
+    { month: 3, day: 30, name: "Witches' Night" },
+    { month: 4, nth: 2, weekday: 0, name: "Mother's Day" },
+    { month: 5, day: 1, name: "Children's Day" },
+    { month: 5, nth: 3, weekday: 0, name: "Father's Day" },
+    { month: 10, day: 11, name: "St. Martin's Day" },
+    { month: 11, day: 5, name: "St. Nicholas Eve" },
+    { month: 11, day: 31, name: "New Year's Eve" },
+  ],
+
+  sk: [
+    { month: 1, day: 14, name: "Valentine's Day" },
+    { month: 2, day: 8, name: "International Women's Day" },
+    { easter: 0, name: 'Easter Sunday' },
+    { month: 3, day: 30, name: "Witches' Night" },
+    { month: 4, nth: 2, weekday: 0, name: "Mother's Day" },
+    { month: 5, day: 1, name: "Children's Day" },
+    { month: 5, nth: 3, weekday: 0, name: "Father's Day" },
+    { month: 8, day: 1, name: 'Constitution Day' },
+    { month: 9, day: 28, name: 'Independent Czechoslovak State Day' },
+    { month: 10, day: 17, name: 'Struggle for Freedom and Democracy Day' },
+    { month: 11, day: 6, name: "St. Nicholas Day" },
+    { month: 11, day: 31, name: "New Year's Eve" },
+  ],
+
+  dk: [
+    { easter: -49, name: 'Fastelavn' },
+    { month: 1, day: 14, name: "Valentine's Day" },
+    { month: 4, day: 4, name: 'Liberation Eve' },
+    { month: 4, day: 5, name: 'Liberation Day' },
+    { month: 4, nth: 2, weekday: 0, name: "Mother's Day" },
+    { easter: 26, name: 'Great Prayer Day' },
+    { month: 5, day: 5, name: "Constitution Day and Father's Day" },
+    { month: 5, day: 23, name: 'Sankt Hans Eve' },
+    { month: 10, day: 11, name: "Mortens Aften" },
+    { month: 11, day: 13, name: 'Lucia Day' },
+    { month: 11, day: 24, name: 'Christmas Eve' },
+    { month: 11, day: 31, name: "New Year's Eve" },
   ],
 };
 
@@ -87,16 +138,33 @@ export function easterSunday(year: number): Date {
   return new Date(year, month - 1, day);
 }
 
-/** The holidays of one country in one year, as "month-day" (month 0 = January) -> name. */
-export function holidaysFor(country: Country, year: number): Map<string, string> {
+/** The date a rule falls on in a year. */
+function dateOf(rule: HolidayRule, year: number, easter: Date): Date {
+  if ('easter' in rule) return new Date(year, easter.getMonth(), easter.getDate() + rule.easter);
+  if ('nth' in rule) {
+    const first = new Date(year, rule.month, 1);
+    const offset = (rule.weekday - first.getDay() + 7) % 7;
+    return new Date(year, rule.month, 1 + offset + 7 * (rule.nth - 1));
+  }
+  return new Date(year, rule.month, rule.day);
+}
+
+function namesFor(rules: HolidayRule[], year: number): Map<string, string> {
   const easter = easterSunday(year);
   const result = new Map<string, string>();
-  for (const rule of HOLIDAYS[country]) {
-    const date =
-      'easter' in rule
-        ? new Date(year, easter.getMonth(), easter.getDate() + rule.easter)
-        : new Date(year, rule.month, rule.day);
+  for (const rule of rules) {
+    const date = dateOf(rule, year, easter);
     result.set(`${date.getMonth()}-${date.getDate()}`, rule.name);
   }
   return result;
+}
+
+/** The holidays of one country in one year, as "month-day" (month 0 = January) -> name. */
+export function holidaysFor(country: Country, year: number): Map<string, string> {
+  return namesFor(HOLIDAYS[country], year);
+}
+
+/** The notable days (working days worth knowing about) of one country, same shape as holidaysFor. */
+export function notableDaysFor(country: Country, year: number): Map<string, string> {
+  return namesFor(NOTABLE_DAYS[country], year);
 }

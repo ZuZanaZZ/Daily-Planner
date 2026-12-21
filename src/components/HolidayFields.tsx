@@ -4,7 +4,7 @@ import { useStore } from '../state/store';
 /** Tick boxes for tinting weekend / public holiday pages, plus the holiday country. */
 export function HolidayFields() {
   const { state, dispatch } = useStore();
-  const { weekendColour, holidayColour, holidayCountry } = state.settings;
+  const { weekendColour, holidayColour, holidayCountry, notableDays } = state.settings;
 
   return (
     <>
@@ -31,9 +31,23 @@ export function HolidayFields() {
             Colour public holiday pages
           </label>
         </div>
-      </div>
 
-      {holidayColour && (
+        <div className={`notes-fields__row${notableDays ? '' : ' is-off'}`}>
+          <label className="notes-fields__check">
+            <input
+              type="checkbox"
+              checked={notableDays}
+              onChange={(e) => dispatch({ type: 'setSettings', settings: { notableDays: e.target.checked } })}
+            />
+            Show notable days
+          </label>
+        </div>
+      </div>
+      {notableDays && (
+        <p className="ed-hint">Names working days worth knowing (Mother's Day, local traditions) without colouring the header.</p>
+      )}
+
+      {(holidayColour || notableDays) && (
         <div className="fields">
           <label className="field field--wide">
             <span>Country</span>

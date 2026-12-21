@@ -86,6 +86,7 @@ export interface PlannerConfig {
   weekendColour: true | false;
   holidayColour: true | false;
   holidayCountry: Country;
+  notableDays: true | false;
   punchHoles: PunchHoles;
   repeats: RepeatItem[];
   autoNotes: boolean;
@@ -133,6 +134,7 @@ export interface PageContext {
   theme: Theme;
   isWeekend?: boolean; // Saturday or Sunday, daily pages only
   holiday?: string; // name of the public holiday, if there is one
+  notable?: string; // name of a notable working day (no tint), if there is one
   punchHoles?: PunchHoles; // binder hole pattern drawn on the page
   repeats?: string[]; // repeating tasks due on this date, daily pages only
   shapes?: PageShapes; // pale icons drawn behind the content; unset = none

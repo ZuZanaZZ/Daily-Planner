@@ -2,7 +2,7 @@ import { daysInMonth } from './calendar';
 import { pageShapes } from '../model/shapes';
 import { DEFAULT_THEME, MONTH_THEMES, withFont } from '../model/themes';
 import { BLANK_PAGE } from '../model/defaultTemplates';
-import { holidaysFor } from '../model/holidays';
+import { holidaysFor, notableDaysFor } from '../model/holidays';
 import { repeatsFor, repeatsForMonth, repeatsForWeek, repeatsForYear, todoSlots } from '../model/repeats';
 import type {
   NotesPlacement,
@@ -82,6 +82,7 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
 
   // Holiday names by "month-day", only looked up when holiday colouring is on.
   const holidays = config.holidayColour ? holidaysFor(config.holidayCountry, config.year) : new Map<string, string>();
+  const notable = config.notableDays ? notableDaysFor(config.holidayCountry, config.year) : new Map<string, string>();
 
   for (let m = 0; m < 12; m++) {
     // Double-sided: a spread must start on a left-hand (odd) page so both halves
@@ -101,6 +102,7 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
         date,
         isWeekend: config.weekendColour && weekend,
         holiday: holidays.get(`${m}-${d}`),
+        notable: notable.get(`${m}-${d}`),
         repeats: due,
       });
       pushNotes('day', m, due, rowsOf('daily'));

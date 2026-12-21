@@ -17,6 +17,7 @@ export interface Settings {
   weekendColour: true | false;
   holidayColour: true | false;
   holidayCountry: Country;
+  notableDays: true | false; // show names of notable working days (Mother's Day...) on daily pages
   punchHoles: PunchHoles;
   repeats: RepeatItem[]; // tasks that repeat, shown in the to-do blocks
   shapes: ShapeMode; // pale background icons on the pages
@@ -164,6 +165,7 @@ function initialState(): State {
       weekendColour: true,
       holidayColour: false,
       holidayCountry: 'dk',
+      notableDays: false,
       punchHoles: '2',
       repeats: [],
       font: 'nunito',
