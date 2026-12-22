@@ -32,7 +32,7 @@ export function Editor() {
   const template = state.templates[slot];
   const selected = template.blocks.find((b) => b.id === selectedId) ?? null;
   const rows = contentRows(DEFAULT_MARGINS);
-  const { year, weekStart, sides, punchHoles, repeats, font, pageNumbers, shapes, shapeStrength } = state.settings;
+  const { year, weekStart, sides, punchHoles: settingsHoles, booklet, repeats, font, pageNumbers, shapes, shapeStrength } = state.settings;
 
   const kind = template.kind;
   const ctx: PageContext = {
@@ -41,7 +41,7 @@ export function Editor() {
     month,
     weekStart,
     locale: LOCALE,
-    punchHoles,
+    punchHoles: booklet ? 'none' : settingsHoles,
     pageNo: pageNumbers ? 4 : undefined,
     shapes: pageShapes(kind, month, kind === 'cover' || kind === 'intro' || kind === 'year', 1, shapes, shapeStrength),
     theme: withFont(kind === 'cover' || kind === 'intro' || kind === 'year' ? DEFAULT_THEME : MONTH_THEMES[month], font),
