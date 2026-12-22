@@ -177,6 +177,23 @@
   border-bottom: 0.5mm solid var(--page-accent);
 }
 
+/* No line under it (the intro page's line is for the owner's name). */
+.blk-header--plain {
+  border-bottom: 0;
+}
+
+/* The month intro sets its own font size (see MonthTitle); the hidden copies measure the 12 names. */
+.blk-header--plain .blk-header__title {
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+.blk-header__probe {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .blk-header--center {
   justify-content: center;
 }
@@ -227,14 +244,20 @@
 }
 
 .blk-header--cover .blk-header__sub {
-  font-size: 6mm;
-  letter-spacing: 1.5mm;
+  font-size: 0.28em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--page-primary);
 }
 
-.blk-header--cover .blk-header__big {
+/* The cover sets its own font size (see CoverTitle); both texts follow it. */
+.blk-header--cover {
   font-size: 26mm;
+  white-space: nowrap;
+}
+
+.blk-header--cover .blk-header__big {
+  font-size: 1em;
 }
 
 /* --- year at a glance --- */
