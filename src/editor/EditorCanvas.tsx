@@ -18,6 +18,20 @@ interface Props {
 
 type Rect = { x: number; y: number; w: number; h: number };
 
+/** Which edges a resize handle moves: n, s, e, w or a corner like nw. */
+type Edge = 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw';
+const EDGES: Edge[] = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
+const EDGE_CURSOR: Record<Edge, string> = {
+  n: 'ns-resize',
+  s: 'ns-resize',
+  e: 'ew-resize',
+  w: 'ew-resize',
+  ne: 'nesw-resize',
+  sw: 'nesw-resize',
+  nw: 'nwse-resize',
+  se: 'nwse-resize',
+};
+
 const gridArea = (r: Rect) => ({ gridColumn: `${r.x + 1} / span ${r.w}`, gridRow: `${r.y + 1} / span ${r.h}` });
 
 export function EditorCanvas({ slot, ctx, side, zoom, selectedId, onSelect }: Props) {
@@ -27,6 +41,18 @@ export function EditorCanvas({ slot, ctx, side, zoom, selectedId, onSelect }: Pr
   const contentRef = useRef<HTMLDivElement>(null);
   const [dropHint, setDropHint] = useState<Rect | null>(null);
 
+  /** The block after dragging the given edge(s) by dx, dy grid steps; the opposite edge stays put. */
+  const resized = (b: PlacedBlock, edge: Edge, dx: number, dy: number): Rect => {
+    let { x, y } = b;
+    let right = b.x + b.w;
+    let bottom = b.y + b.h;
+    if (edge.includes('w')) x = clamp(b.x + dx, 0, right - 1);
+    if (edge.includes('e')) right = clamp(right + dx, b.x + 1, GRID.cols);
+    if (edge.includes('n')) y = clamp(b.y + dy, 0, bottom - 1);
+    if (edge.includes('s')) bottom = clamp(bottom + dy, b.y + 1, rows);
+    return { x, y, w: right - x, h: bottom - y };
+  };
+
   /** Converts screen pixels to grid steps (works at any zoom). */
   const metrics = () => {
     const r = contentRef.current!.getBoundingClientRect();
@@ -34,7 +60,7 @@ export function EditorCanvas({ slot, ctx, side, zoom, selectedId, onSelect }: Pr
     return { r, col: (r.width + GRID.gapMm * pxPerMm) / GRID.cols, row: GRID.rowMm * pxPerMm };
   };
 
-  const startDrag = (e: ReactPointerEvent, block: PlacedBlock, mode: 'move' | 'resize') => {
+  const startDrag = (e: ReactPointerEvent, block: PlacedBlock, mode: 'move' | Edge) => {
     if (e.button !== 0) return;
     e.preventDefault();
     e.stopPropagation();
@@ -62,12 +88,7 @@ export function EditorCanvas({ slot, ctx, side, zoom, selectedId, onSelect }: Pr
               w: block.w,
               h: block.h,
             }
-          : {
-              x: block.x,
-              y: block.y,
-              w: clamp(block.w + dx, 1, GRID.cols - block.x),
-              h: clamp(block.h + dy, 1, rows - block.y),
-            };
+          : resized(block, mode, dx, dy);
       if (next.x !== last.x || next.y !== last.y || next.w !== last.w || next.h !== last.h) {
         last = next;
         dispatch({ type: 'updateBlock', slot, id: block.id, patch: next, group });
@@ -80,8 +101,10 @@ export function EditorCanvas({ slot, ctx, side, zoom, selectedId, onSelect }: Pr
       window.removeEventListener('pointercancel', up);
       window.removeEventListener('blur', up);
       document.body.classList.remove('drag-move', 'drag-resize');
+      document.body.style.removeProperty('--drag-cursor');
     }
     document.body.classList.add(mode === 'move' ? 'drag-move' : 'drag-resize');
+    if (mode !== 'move') document.body.style.setProperty('--drag-cursor', EDGE_CURSOR[mode]);
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', up);
@@ -145,7 +168,13 @@ export function EditorCanvas({ slot, ctx, side, zoom, selectedId, onSelect }: Pr
               onPointerDown={(e) => startDrag(e, b, 'move')}
             >
               <span className="ed-item__label">{BLOCKS[b.type]?.label ?? b.type}</span>
-              <span className="ed-item__handle" onPointerDown={(e) => startDrag(e, b, 'resize')} />
+              {EDGES.map((edge) => (
+                <span
+                  key={edge}
+                  className={`ed-item__handle ed-item__handle--${edge}`}
+                  onPointerDown={(e) => startDrag(e, b, edge)}
+                />
+              ))}
             </div>
           ))}
           {dropHint && <div className="ed-drop" style={gridArea(dropHint)} />}

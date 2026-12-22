@@ -483,14 +483,51 @@ select:open::picker-icon {
 
 .ed-item__handle {
   position: absolute;
-  right: -1.5mm;
-  bottom: -1.5mm;
   display: none;
   width: 3mm;
   height: 3mm;
   border: 0.4mm solid var(--ui-on-primary);
   border-radius: 50%;
   background: var(--ui-primary);
+}
+
+/* 8 handles: corners and the middle of each side. */
+.ed-item__handle--n,
+.ed-item__handle--s {
+  left: calc(50% - 1.5mm);
+  cursor: ns-resize;
+}
+.ed-item__handle--e,
+.ed-item__handle--w {
+  top: calc(50% - 1.5mm);
+  cursor: ew-resize;
+}
+.ed-item__handle--n,
+.ed-item__handle--ne,
+.ed-item__handle--nw {
+  top: -1.5mm;
+}
+.ed-item__handle--s,
+.ed-item__handle--se,
+.ed-item__handle--sw {
+  bottom: -1.5mm;
+}
+.ed-item__handle--e,
+.ed-item__handle--ne,
+.ed-item__handle--se {
+  right: -1.5mm;
+}
+.ed-item__handle--w,
+.ed-item__handle--nw,
+.ed-item__handle--sw {
+  left: -1.5mm;
+}
+.ed-item__handle--ne,
+.ed-item__handle--sw {
+  cursor: nesw-resize;
+}
+.ed-item__handle--nw,
+.ed-item__handle--se {
   cursor: nwse-resize;
 }
 
@@ -516,7 +553,7 @@ body.drag-move * {
 
 body.drag-resize,
 body.drag-resize * {
-  cursor: nwse-resize !important;
+  cursor: var(--drag-cursor, nwse-resize) !important;
   user-select: none;
 }
 
