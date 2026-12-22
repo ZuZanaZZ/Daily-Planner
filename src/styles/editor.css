@@ -437,6 +437,14 @@ select:open::picker-icon {
 
 /* --- editable items over the blocks --- */
 
+/* Faint outline of the content area (the page margins), editor only. */
+.ed-margins {
+  position: absolute;
+  inset: 0;
+  border: 0.2mm dashed rgb(110 110 125 / 0.35);
+  pointer-events: none;
+}
+
 .ed-item {
   position: relative;
   z-index: 1;

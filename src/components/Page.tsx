@@ -4,7 +4,7 @@ import { ShapeLayer } from './ShapeLayer';
 import { todoSlots } from '../model/repeats';
 import { holeCentres, marginsFor, PUNCH_PATTERNS } from '../model/punchHoles';
 import { themeVars } from '../model/themes';
-import { contentWidthMm, GRID, PAGE, type Margins, type PageContext, type PageTemplate } from '../model/types';
+import { contentRows, contentWidthMm, GRID, PAGE, type Margins, type PageContext, type PageTemplate } from '../model/types';
 
 interface Props {
   template: PageTemplate;
@@ -57,6 +57,8 @@ export const Page = memo(function Page({ template, ctx, margins, side, children,
         style={{
           gridTemplateColumns: `repeat(${GRID.cols}, 1fr)`,
           gridAutoRows: `${GRID.rowMm}mm`,
+          // The last row takes the leftover height, so blocks can reach the bottom margin.
+          gridTemplateRows: `repeat(${contentRows(fitted) - 1}, ${GRID.rowMm}mm) 1fr`,
           columnGap: `${GRID.gapMm}mm`,
         }}
       >

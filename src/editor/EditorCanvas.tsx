@@ -160,6 +160,7 @@ export function EditorCanvas({ slot, ctx, side, zoom, selectedId, onSelect }: Pr
     >
       <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top left' }}>
         <Page template={template} ctx={ctx} margins={DEFAULT_MARGINS} side={side} contentRef={contentRef}>
+          <div className="ed-margins" />
           {template.blocks.map((b) => (
             <div
               key={b.id}
