@@ -87,6 +87,7 @@ export interface PlannerConfig {
   holidayColour: true | false;
   holidayCountry: Country;
   notableDays: true | false;
+  holidayPages: HolidayPages;
   punchHoles: PunchHoles;
   repeats: RepeatItem[];
   autoNotes: boolean;
@@ -124,6 +125,16 @@ export interface PageShapes {
   strength: number;
 }
 
+/** Where the weekend / holiday / notable day marks show besides the daily pages. */
+export type HolidayPages = 'daily' | 'month-week' | 'all';
+
+/** The days of the year the calendar blocks mark. Keys are "month-day" (month 0-11). */
+export interface DayMarks {
+  weekend: boolean;
+  holidays: Map<string, string>;
+  notable: Map<string, string>;
+}
+
 export interface PageContext {
   kind: PageKind;
   year: number;
@@ -136,6 +147,7 @@ export interface PageContext {
   isWeekend?: boolean; // Saturday or Sunday, daily pages only
   holiday?: string; // name of the public holiday, if there is one
   notable?: string; // name of a notable working day (no tint), if there is one
+  marks?: DayMarks; // calendar blocks mark these days (monthly, weekly, yearly pages, when chosen)
   punchHoles?: PunchHoles; // binder hole pattern drawn on the page
   repeats?: string[]; // repeating tasks due on this date, daily pages only
   shapes?: PageShapes; // pale icons drawn behind the content; unset = none

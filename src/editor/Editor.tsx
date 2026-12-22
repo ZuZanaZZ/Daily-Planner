@@ -13,6 +13,7 @@ import { Section } from '../components/Section';
 import { SubSection } from '../components/SubSection';
 import { PlannerOptions } from '../components/PlannerOptions'
 import { BlockPalette } from './BlockPalette';
+import { buildMarks, showsMarks } from '../generator/marks';
 import { BlockIcon } from './icons';
 import { EditorCanvas } from './EditorCanvas';
 import { clamp, findFreeSpot } from './layout';
@@ -32,7 +33,7 @@ export function Editor() {
   const template = state.templates[slot];
   const selected = template.blocks.find((b) => b.id === selectedId) ?? null;
   const rows = contentRows(DEFAULT_MARGINS);
-  const { year, weekStart, sides, punchHoles: settingsHoles, booklet, repeats, font, pageNumbers, shapes, shapeStrength } = state.settings;
+  const { year, weekStart, sides, punchHoles: settingsHoles, booklet, repeats, font, pageNumbers, shapes, shapeStrength, holidayPages, weekendColour, holidayColour, holidayCountry, notableDays } = state.settings;
 
   const kind = template.kind;
   const ctx: PageContext = {
@@ -43,6 +44,7 @@ export function Editor() {
     locale: LOCALE,
     punchHoles: booklet ? 'none' : settingsHoles,
     pageNo: pageNumbers ? 4 : undefined,
+    marks: showsMarks(kind, holidayPages) ? buildMarks({ year, holidayCountry, weekendColour, holidayColour, notableDays }) : undefined,
     shapes: pageShapes(kind, month, kind === 'cover' || kind === 'intro' || kind === 'year', 1, shapes, shapeStrength),
     theme: withFont(kind === 'cover' || kind === 'intro' || kind === 'year' ? DEFAULT_THEME : MONTH_THEMES[month], font),
     date: kind === 'daily' || kind === 'weekly' ? new Date(year, month, SAMPLE_DAY) : undefined,

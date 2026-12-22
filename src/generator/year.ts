@@ -3,6 +3,7 @@ import { pageShapes } from '../model/shapes';
 import { DEFAULT_THEME, MONTH_THEMES, withFont } from '../model/themes';
 import { BLANK_PAGE, MONTH_INTRO_PAGE } from '../model/defaultTemplates';
 import { holidaysFor, notableDaysFor } from '../model/holidays';
+import { buildMarks, showsMarks } from './marks';
 import { repeatsFor, repeatsForMonth, repeatsForWeek, repeatsForYear, todoSlots } from '../model/repeats';
 import type {
   NotesPlacement,
@@ -143,6 +144,10 @@ export function buildYear(config: PlannerConfig, templates: TemplateSet): Planne
       p.ctx.booklet = b;
     });
   }
+
+  // Monthly, weekly and yearly pages mark weekends, holidays and notable days in their calendars, if chosen.
+  const marks = config.holidayPages === 'daily' ? undefined : buildMarks(config);
+  if (marks) pages.forEach((p) => showsMarks(p.ctx.kind, config.holidayPages) && (p.ctx.marks = marks));
 
   // Pale background icons. Pages without a month (yearly pages, intro, blank) get the festive set.
   pages.forEach((p, i) => {

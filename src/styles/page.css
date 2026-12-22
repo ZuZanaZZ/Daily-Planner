@@ -54,6 +54,10 @@
   --page-band: color-mix(in srgb, var(--page-accent2) 32%, var(--page-paper));
 }
 
+.page {
+  --page-band-holiday: color-mix(in srgb, var(--page-accent2) 50%, var(--page-paper));
+}
+
 .page--holiday {
   --page-band: color-mix(in srgb, var(--page-accent2) 50%, var(--page-paper));
 }
@@ -394,6 +398,54 @@
 .blk-cal--large .blk-cal__day.is-empty {
   background: var(--page-soft);
   opacity: 0.6;
+}
+
+/* Weekends and holidays marked in the calendars of monthly, weekly and yearly pages. */
+.blk-cal__day.is-weekend,
+.blk-week__num.is-weekend,
+.blk-pixels__cell.is-weekend {
+  background: var(--page-band);
+}
+
+.blk-cal__day.is-holiday,
+.blk-week__num.is-holiday,
+.blk-pixels__cell.is-holiday {
+  background: var(--page-band-holiday);
+}
+
+/* Notable days: a dot (the large calendar writes the name instead). */
+.blk-cal--mini .blk-cal__day,
+.blk-week__num {
+  position: relative;
+}
+
+.blk-cal--mini .blk-cal__day.is-notable::after,
+.blk-week__num.is-notable::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 0.45mm);
+  width: 0.9mm;
+  height: 0.9mm;
+  border-radius: 50%;
+  background: var(--page-accent);
+}
+
+.blk-cal__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 1.9mm;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.blk-cal__name .blk-icon {
+  width: 1.9mm;
+  height: 1.9mm;
+  margin-right: 0.3mm;
+  vertical-align: -0.2mm;
 }
 
 /* --- generic rows (each row stretches to fill the block) --- */

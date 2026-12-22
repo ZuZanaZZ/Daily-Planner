@@ -1,10 +1,11 @@
 import { COUNTRIES, type Country } from '../model/holidays';
+import type { HolidayPages } from '../model/types';
 import { useStore } from '../state/store';
 
 /** Tick boxes for tinting weekend / public holiday pages, plus the holiday country. */
 export function HolidayFields() {
   const { state, dispatch } = useStore();
-  const { weekendColour, holidayColour, holidayCountry, notableDays } = state.settings;
+  const { weekendColour, holidayColour, holidayCountry, notableDays, holidayPages } = state.settings;
 
   return (
     <>
@@ -65,6 +66,22 @@ export function HolidayFields() {
                   {c.label}
                 </option>
               ))}
+            </select>
+          </label>
+        </div>
+      )}
+
+      {(weekendColour || holidayColour || notableDays) && (
+        <div className="fields">
+          <label className="field field--wide">
+            <span>Also show in the calendars of</span>
+            <select
+              value={holidayPages}
+              onChange={(e) => dispatch({ type: 'setSettings', settings: { holidayPages: e.target.value as HolidayPages } })}
+            >
+              <option value="daily">Daily pages only</option>
+              <option value="month-week">Monthly and weekly pages</option>
+              <option value="all">Monthly, weekly and yearly pages</option>
             </select>
           </label>
         </div>

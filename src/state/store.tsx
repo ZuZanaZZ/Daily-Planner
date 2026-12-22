@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useReducer, type Dispatc
 import { DEFAULT_TEMPLATES } from '../model/defaultTemplates';
 import { DEFAULT_NOTES, type NotesSettings, type PlacedBlock, type TemplateSet, type TemplateSlot } from '../model/types';
 import { Country } from '../model/holidays';
+import type { HolidayPages } from '../model/types';
 import { SHAPE_STRENGTH, type ShapeMode } from '../model/shapes';
 import type { PunchHoles } from '../model/punchHoles';
 import type { RepeatItem } from '../model/repeats';
@@ -21,6 +22,7 @@ export interface Settings {
   foldLine: boolean; // faint fold line on booklet sheets
   stapleMarks: boolean; // dots on the fold to guide stapling or sewing
   notableDays: true | false; // show names of notable working days (Mother's Day...) on daily pages
+  holidayPages: HolidayPages; // besides daily pages, which pages mark weekends and holidays in their calendars
   punchHoles: PunchHoles;
   repeats: RepeatItem[]; // tasks that repeat, shown in the to-do blocks
   shapes: ShapeMode; // pale background icons on the pages
@@ -172,6 +174,7 @@ function initialState(): State {
       foldLine: true,
       stapleMarks: false,
       notableDays: false,
+      holidayPages: 'daily',
       punchHoles: '2',
       repeats: [],
       font: 'nunito',

@@ -1,6 +1,7 @@
 import type { BlockProps } from './registry';
 import { daysInMonth, monthName } from '../generator/calendar';
 import { paperPattern } from './Notes';
+import { dayMark } from './dayMarks';
 
 /** Year in pixels: 12 month columns x 31 day rows to colour in. */
 export function YearPixels({ ctx, props }: BlockProps<{ title: string }>) {
@@ -22,7 +23,7 @@ export function YearPixels({ ctx, props }: BlockProps<{ title: string }>) {
           ...months.map((m) => (
             <span
               key={`${m}-${d}`}
-              className={`blk-pixels__cell${d + 1 > daysInMonth(ctx.year, m) ? ' is-empty' : ''}`}
+              className={`blk-pixels__cell${d + 1 > daysInMonth(ctx.year, m) ? ' is-empty' : dayMark(ctx, m, d + 1).cls}`}
             />
           )),
         ])}

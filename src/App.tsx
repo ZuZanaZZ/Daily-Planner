@@ -11,7 +11,7 @@ const params = new URLSearchParams(window.location.search);
 
 export function App() {
   const { state } = useStore();
-  const { year, weekStart, weekly, layout: settingsLayout, flip, notes, sides: settingsSides, weekendColour, holidayColour, holidayCountry, notableDays, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, booklet, foldLine, stapleMarks } = state.settings;
+  const { year, weekStart, weekly, layout: settingsLayout, flip, notes, sides: settingsSides, weekendColour, holidayColour, holidayCountry, notableDays, holidayPages, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, booklet, foldLine, stapleMarks } = state.settings;
   // Booklets need A4 sheets, double-sided and no binder holes, whatever is chosen below.
   const layout = booklet ? 'a4' : settingsLayout;
   const sides = booklet ? 'double' : settingsSides;
@@ -21,10 +21,10 @@ export function App() {
   const pages = useMemo(
     () =>
       buildYear(
-        { year, weekStart, weekly, locale: LOCALE, margins: DEFAULT_MARGINS, notes, sides, weekendColour, holidayColour, holidayCountry, notableDays, punchHoles: booklet ? 'none' : punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, booklet },
+        { year, weekStart, weekly, locale: LOCALE, margins: DEFAULT_MARGINS, notes, sides, weekendColour, holidayColour, holidayCountry, notableDays, holidayPages, punchHoles: booklet ? 'none' : punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, booklet },
         state.templates,
       ),
-    [year, weekStart, weekly, notes, sides, weekendColour, holidayColour, holidayCountry, notableDays, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, booklet, state.templates],
+    [year, weekStart, weekly, notes, sides, weekendColour, holidayColour, holidayCountry, notableDays, holidayPages, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, booklet, state.templates],
   );
 
   // Render the full year first, then open the print dialog (once the page fonts have loaded,
