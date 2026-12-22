@@ -19,6 +19,7 @@ export interface Settings {
   holidayCountry: Country;
   booklet: boolean; // print one booklet per month (A4 sheets folded in half)
   foldLine: boolean; // faint fold line on booklet sheets
+  stapleMarks: boolean; // dots on the fold to guide stapling or sewing
   notableDays: true | false; // show names of notable working days (Mother's Day...) on daily pages
   punchHoles: PunchHoles;
   repeats: RepeatItem[]; // tasks that repeat, shown in the to-do blocks
@@ -169,6 +170,7 @@ function initialState(): State {
       holidayCountry: 'dk',
       booklet: false,
       foldLine: true,
+      stapleMarks: false,
       notableDays: false,
       punchHoles: '2',
       repeats: [],

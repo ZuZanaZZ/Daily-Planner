@@ -19,6 +19,7 @@ interface Props {
   booklet?: boolean;
   /** Faint line down the middle of booklet sheets. */
   foldLine?: boolean;
+  stapleMarks?: boolean;
   /** Render every page now (used when printing). */
   renderAll?: boolean;
 }
@@ -68,7 +69,7 @@ function describePage(p: PlannerPage): string {
   }
 }
 
-export function YearView({ pages, margins, layout, flip, sides, booklet = false, foldLine = true, renderAll = false }: Props) {
+export function YearView({ pages, margins, layout, flip, sides, booklet = false, foldLine = true, stapleMarks = false, renderAll = false }: Props) {
   const mainRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState<string | null>(null);
@@ -118,7 +119,7 @@ export function YearView({ pages, margins, layout, flip, sides, booklet = false,
       // Flipping on the long edge turns the back upside down, so rotate it.
       const rotated = face === 'back' && flip === 'long';
       return (
-        <div className={`sheet${rotated ? ' sheet--rotated' : ''}${booklet && foldLine ? ' sheet--fold' : ''}`}>
+        <div className={`sheet${rotated ? ' sheet--rotated' : ''}${booklet && foldLine ? ' sheet--fold' : ''}${booklet && stapleMarks ? ' sheet--staples' : ''}`}>
           {renderSlot(a)}
           {renderSlot(b)}
           {!booklet && <CutMarks />}
@@ -146,7 +147,7 @@ export function YearView({ pages, margins, layout, flip, sides, booklet = false,
         };
       }),
     );
-  }, [pages, margins, layout, flip, sides, booklet, foldLine]);
+  }, [pages, margins, layout, flip, sides, booklet, foldLine, stapleMarks]);
 
   // Highlight the item at the top of the big view while scrolling.
   useEffect(() => {

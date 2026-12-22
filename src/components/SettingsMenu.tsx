@@ -10,7 +10,7 @@ interface Props {
 /** "Settings" dropdown in the top bar, grouped into Planner / Printing / Design file. */
 export function SettingsMenu({ pageCount }: Props) {
   const { state, dispatch } = useStore();
-  const { flip, pageNumbers, booklet, foldLine } = state.settings;
+  const { flip, pageNumbers, booklet, foldLine, stapleMarks } = state.settings;
   // Booklets are always A4, double-sided.
   const layout = booklet ? 'a4' : state.settings.layout;
   const sides = booklet ? 'double' : state.settings.sides;
@@ -104,6 +104,16 @@ export function SettingsMenu({ pageCount }: Props) {
                     onChange={(e) => dispatch({ type: 'setSettings', settings: { foldLine: e.target.checked } })}
                   />
                   Fold line
+                </label>
+              )}
+              {booklet && (
+                <label className="notes-fields__check">
+                  <input
+                    type="checkbox"
+                    checked={stapleMarks}
+                    onChange={(e) => dispatch({ type: 'setSettings', settings: { stapleMarks: e.target.checked } })}
+                  />
+                  Staple marks
                 </label>
               )}
             </div>

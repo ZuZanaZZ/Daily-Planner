@@ -11,7 +11,7 @@ const params = new URLSearchParams(window.location.search);
 
 export function App() {
   const { state } = useStore();
-  const { year, weekStart, weekly, layout: settingsLayout, flip, notes, sides: settingsSides, weekendColour, holidayColour, holidayCountry, notableDays, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, booklet, foldLine } = state.settings;
+  const { year, weekStart, weekly, layout: settingsLayout, flip, notes, sides: settingsSides, weekendColour, holidayColour, holidayCountry, notableDays, punchHoles, repeats, autoNotes, font, pageNumbers, shapes, shapeStrength, booklet, foldLine, stapleMarks } = state.settings;
   // Booklets need A4 sheets, double-sided and no binder holes, whatever is chosen below.
   const layout = booklet ? 'a4' : settingsLayout;
   const sides = booklet ? 'double' : settingsSides;
@@ -70,6 +70,7 @@ export function App() {
             sides={sides}
             booklet={booklet}
             foldLine={foldLine}
+            stapleMarks={stapleMarks}
             renderAll={printing}
           />
         ) : (

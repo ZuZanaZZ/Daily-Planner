@@ -87,6 +87,25 @@
 }
 
 /* Booklet sheets: a faint line where the sheet is folded. */
+/* Booklet sheets: 4 pairs of dots on the fold to guide stapling or sewing. */
+.sheet--staples::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(148.5mm - 0.6mm);
+  width: 1.2mm;
+  background:
+    radial-gradient(circle at 50% 19mm, #8a8094 0.4mm, transparent 0.45mm),
+    radial-gradient(circle at 50% 31mm, #8a8094 0.4mm, transparent 0.45mm),
+    radial-gradient(circle at 50% 72.33mm, #8a8094 0.4mm, transparent 0.45mm),
+    radial-gradient(circle at 50% 84.33mm, #8a8094 0.4mm, transparent 0.45mm),
+    radial-gradient(circle at 50% 125.67mm, #8a8094 0.4mm, transparent 0.45mm),
+    radial-gradient(circle at 50% 137.67mm, #8a8094 0.4mm, transparent 0.45mm),
+    radial-gradient(circle at 50% 191mm, #8a8094 0.4mm, transparent 0.45mm),
+    radial-gradient(circle at 50% 179mm, #8a8094 0.4mm, transparent 0.45mm);
+}
+
 .sheet--fold::after {
   content: '';
   position: absolute;
